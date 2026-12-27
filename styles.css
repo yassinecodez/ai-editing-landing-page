@@ -1,0 +1,947 @@
+/* ==========================================================================
+   AI Editing with Claude — Minimal White & Blue Landing Page
+   Self-hosted Variable Fonts: Space Grotesk (Titles) & Inter (Subtext / UI)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('fonts/space-grotesk.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/inter.woff2') format('woff2');
+}
+
+:root {
+  --bg: #ffffff;
+  --surface: #f7f9fc;
+  --ink: #0f172a;
+  --ink-muted: #5b6880;
+  --ink-subtle: #8b96aa;
+  --blue: #1d5bff;
+  --blue-hover: #1448d6;
+  --blue-soft: #eef4ff;
+  --border: #e5ebf3;
+  --grid-line: rgba(29, 91, 255, 0.08);
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Hero Section & Top Faded Grid Background (Zero Glows)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 52px;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.55) 42%,
+    rgba(0, 0, 0, 0.12) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.55) 42%,
+    rgba(0, 0, 0, 0.12) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Minimal Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-cta {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-cta:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* Refined Space Grotesk Headline (Clean, Not Overly Bold) */
+.hero-copy {
+  text-align: center;
+  max-width: 780px;
+  margin: 44px auto 30px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hl-word {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 0.02em 0.2em 0.05em;
+  border-radius: 10px;
+}
+
+.hl-blue {
+  font-weight: 600;
+  color: var(--blue);
+}
+
+/* Official Claude Starburst Mark Inline Between Text */
+.claude-logo {
+  display: inline-block;
+  width: 0.86em;
+  height: 0.86em;
+  vertical-align: -0.12em;
+  margin: 0 0.06em 0 0.04em;
+  color: #d97757;
+}
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 480px;
+  margin: 16px auto 0;
+}
+
+.hero-sub strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   VSL Video Player (Clean, No Tags, Classic Minimal Play Button, No Glow)
+   ========================================================================== */
+
+.vsl-wrap {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.vsl-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.vsl-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vsl-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.14);
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+}
+
+.vsl-screen:hover .vsl-scrim {
+  background: rgba(15, 23, 42, 0.2);
+}
+
+.vsl-screen.is-playing .vsl-scrim {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+/* Clean, Classic Minimal Play Button (No Outer Halo Ring, No Glow) */
+.vsl-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.vsl-play-btn svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+}
+
+.vsl-screen:hover .vsl-play-btn {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.vsl-screen.is-playing .vsl-play-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Clean Minimal Playback Bar (Only Shown Once Playing) */
+.vsl-controls {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.vsl-screen.has-started .vsl-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vsl-ctrl-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.vsl-progress-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.vsl-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+.vsl-time {
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ==========================================================================
+   Flat Clean CTA Buttons (Zero Glow Effects)
+   ========================================================================== */
+
+.cta-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 28px;
+  text-align: center;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 280px;
+  padding: 17px 38px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.06rem;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease, transform 0.18s ease;
+}
+
+.cta-btn:hover {
+  background: var(--blue-hover);
+  transform: translateY(-1px);
+}
+
+.cta-btn:active {
+  transform: translateY(0);
+}
+
+.cta-arrow {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.cta-btn:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+.cta-meta {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--ink-subtle);
+}
+
+/* ==========================================================================
+   4 Result Videos — Stacked Reference Slider (1 Front + 2 Behind + Arrows)
+   Static Clean Video Cards: Zero Emojis, Zero Tags, Zero Texts, Zero Glow
+   ========================================================================== */
+
+.results-section {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0 72px;
+}
+
+/* Shared architectural grid background utility */
+.grid-patch {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* Left-to-right faded grid behind the video slider */
+.grid-side-left {
+  top: 72px;
+  left: 0;
+  width: 56%;
+  height: 440px;
+  background-position: left top;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Right-to-left offset faded grid across the opposite side */
+.grid-side-right {
+  bottom: 24px;
+  right: 0;
+  width: 54%;
+  height: 400px;
+  background-position: right bottom;
+  -webkit-mask-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Subtle scattered grid accent patch near the upper-right transition */
+.grid-scatter-top {
+  top: 8px;
+  right: 8%;
+  width: 340px;
+  height: 240px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.28) 48%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.28) 48%,
+    transparent 76%
+  );
+}
+
+.section-header {
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto 44px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.section-sub {
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.section-sub strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Slider Shell (Works at Every Viewport Width — Never Stacks Vertically) */
+.slider-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 56px;
+}
+
+.slider-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(350px, 68vw, 490px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Clean Static 9:16 Video Card */
+.video-slide {
+  position: absolute;
+  width: clamp(185px, 38vw, 268px);
+  aspect-ratio: 9 / 16;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0f172a;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+  user-select: none;
+}
+
+.video-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Front Active Center Video */
+.video-slide[data-pos="active"] {
+  z-index: 3;
+  opacity: 1;
+  transform: translateX(0) scale(1) rotate(0deg);
+  cursor: pointer;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+}
+
+/* Left Behind Video */
+.video-slide[data-pos="prev"] {
+  z-index: 2;
+  opacity: 0.96;
+  transform: translateX(-56%) scale(0.84) rotate(-3deg);
+  cursor: pointer;
+}
+
+/* Right Behind Video */
+.video-slide[data-pos="next"] {
+  z-index: 2;
+  opacity: 0.96;
+  transform: translateX(56%) scale(0.84) rotate(3deg);
+  cursor: pointer;
+}
+
+/* 4th Video Tucked Behind Stack Until Slid Into View */
+.video-slide[data-pos="hidden"] {
+  z-index: 1;
+  opacity: 0;
+  transform: translateX(0) scale(0.74) rotate(0deg);
+  pointer-events: none;
+}
+
+/* Dim Side Cards Slightly So Front Active Video Stands Out */
+.video-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0);
+  pointer-events: none;
+  transition: background-color 0.3s ease;
+}
+
+.video-slide[data-pos="prev"]::after,
+.video-slide[data-pos="next"]::after {
+  background: rgba(15, 23, 42, 0.16);
+}
+
+/* Minimal Play/Pause Icon on Center Active Video Only */
+.slide-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.slide-play-btn svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}
+
+.video-slide[data-pos="active"] .slide-play-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.video-slide[data-pos="active"].is-playing .slide-play-btn {
+  opacity: 0;
+}
+
+.video-slide[data-pos="active"].is-playing:hover .slide-play-btn {
+  opacity: 1;
+}
+
+.video-slide[data-pos="active"].is-playing .slide-play-btn svg {
+  margin-left: 0;
+}
+
+/* Minimal Thin Bottom Progress Line Only While Active Slide Is Playing */
+.slide-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.video-slide[data-pos="active"].is-playing .slide-progress {
+  opacity: 1;
+}
+
+.slide-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+}
+
+/* Clean Left / Right Slider Arrows (Zero Glow) */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.slider-arrow:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.slider-prev {
+  left: 0;
+}
+
+.slider-next {
+  right: 0;
+}
+
+/* Subtle 4-Dot Pagination */
+.slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.slider-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #d5dfec;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.slider-dot.is-active {
+  width: 22px;
+  background: var(--blue);
+}
+
+.results-cta {
+  margin-top: 40px;
+}
+
+/* ==========================================================================
+   Minimal Footer with Bottom-Up Faded Grid
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  padding: 108px 0 36px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--ink-subtle);
+}
+
+.footer-grid {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 220px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px;
+  background-position: center bottom;
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.56) 44%,
+    rgba(0, 0, 0, 0.14) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.56) 44%,
+    rgba(0, 0, 0, 0.14) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* ==========================================================================
+   Seat Reservation Modal (Clean, Flat, Zero Glow)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.signup-modal {
+  position: relative;
+  width: min(420px, 94vw);
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 32px 28px 28px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+}
+
+.signup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+}
+
+.signup-close:hover {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.signup-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.signup-sub {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+}
+
+.signup-form {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.signup-submit {
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  padding: 15px 24px;
+  font-size: 0.98rem;
+}
+
+.signup-success {
+  display: none;
+  text-align: center;
+  padding: 12px 0 4px;
+}
+
+.signup-success.is-visible {
+  display: block;
+}
+
+.success-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+}
+
+/* ==========================================================================
+   Responsive Tuning (Keeps 1-Front + 2-Behind Slider Intact on All Widths)
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .hero-copy {
+    margin: 34px auto 24px;
+  }
+
+  .vsl-play-btn {
+    width: 54px;
+    height: 54px;
+  }
+
+  .vsl-play-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cta-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 24px;
+  }
+
+  .results-section {
+    padding: 58px 0 76px;
+  }
+
+  .slider-shell {
+    padding: 0 42px;
+  }
+
+  .slider-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .video-slide {
+    width: clamp(160px, 44vw, 220px);
+    border-radius: 20px;
+  }
+
+  .video-slide[data-pos="prev"] {
+    transform: translateX(-46%) scale(0.84) rotate(-3deg);
+  }
+
+  .video-slide[data-pos="next"] {
+    transform: translateX(46%) scale(0.84) rotate(3deg);
+  }
+}

@@ -1,0 +1,254 @@
+(() => {
+  const PLAY_SVG =
+    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>';
+  const PAUSE_SVG =
+    '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>';
+
+  /* ========================================================================
+     1. Clean VSL Video Player
+     ======================================================================== */
+  const vslScreen = document.getElementById('vsl-screen');
+  const vslPlayBtn = document.getElementById('vsl-play-btn');
+  const vslToggle = document.getElementById('vsl-toggle');
+  const vslIconPause = document.getElementById('vsl-icon-pause');
+  const vslIconPlay = document.getElementById('vsl-icon-play');
+  const vslProgressTrack = document.getElementById('vsl-progress-track');
+  const vslProgressFill = document.getElementById('vsl-progress-fill');
+  const vslTime = document.getElementById('vsl-time');
+
+  const VSL_DURATION = 222;
+  let vslPlaying = false;
+  let vslCurrent = 0;
+  let vslTimer = null;
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderVsl() {
+    const pct = Math.min(100, (vslCurrent / VSL_DURATION) * 100);
+    vslProgressFill.style.width = `${pct}%`;
+    vslTime.textContent = `${formatTime(vslCurrent)} / ${formatTime(VSL_DURATION)}`;
+    vslIconPause.style.display = vslPlaying ? 'block' : 'none';
+    vslIconPlay.style.display = vslPlaying ? 'none' : 'block';
+  }
+
+  function setVslPlaying(next) {
+    vslPlaying = next;
+    vslScreen.classList.toggle('is-playing', vslPlaying);
+    if (vslPlaying) {
+      stopSlidePlayback();
+      vslScreen.classList.add('has-started');
+      clearInterval(vslTimer);
+      vslTimer = setInterval(() => {
+        vslCurrent += 0.25;
+        if (vslCurrent >= VSL_DURATION) vslCurrent = 0;
+        renderVsl();
+      }, 250);
+    } else {
+      clearInterval(vslTimer);
+    }
+    renderVsl();
+  }
+
+  vslPlayBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setVslPlaying(true);
+  });
+
+  vslToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setVslPlaying(!vslPlaying);
+  });
+
+  vslScreen.addEventListener('click', (e) => {
+    if (e.target.closest('#vsl-controls')) return;
+    setVslPlaying(!vslPlaying);
+  });
+
+  vslScreen.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setVslPlaying(!vslPlaying);
+    }
+  });
+
+  vslProgressTrack.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const rect = vslProgressTrack.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    vslCurrent = ratio * VSL_DURATION;
+    renderVsl();
+  });
+
+  /* ========================================================================
+     2. Stacked 4-Video Slider (1 Front + 2 Behind + Arrows)
+     ======================================================================== */
+  const slides = Array.from(document.querySelectorAll('.video-slide'));
+  const dots = Array.from(document.querySelectorAll('.slider-dot'));
+  const prevBtn = document.getElementById('slider-prev');
+  const nextBtn = document.getElementById('slider-next');
+  const sliderStage = document.getElementById('slider-stage');
+
+  const TOTAL = slides.length;
+  let activeIndex = 1; // Start with video 2 centered, 1 on left, 3 on right
+  let playingSlide = false;
+  let slideProgress = 0;
+  let slideTimer = null;
+
+  function stopSlidePlayback() {
+    playingSlide = false;
+    slideProgress = 0;
+    clearInterval(slideTimer);
+    slides.forEach((slide) => {
+      slide.classList.remove('is-playing');
+      const fill = slide.querySelector('.slide-progress-fill');
+      if (fill) fill.style.width = '0%';
+      const btn = slide.querySelector('.slide-play-btn');
+      if (btn) btn.innerHTML = PLAY_SVG;
+    });
+  }
+
+  function toggleActiveSlidePlay() {
+    const activeSlide = slides[activeIndex];
+    if (!activeSlide) return;
+
+    if (playingSlide) {
+      stopSlidePlayback();
+      return;
+    }
+
+    if (vslPlaying) setVslPlaying(false);
+    stopSlidePlayback();
+    playingSlide = true;
+    activeSlide.classList.add('is-playing');
+    const btn = activeSlide.querySelector('.slide-play-btn');
+    if (btn) btn.innerHTML = PAUSE_SVG;
+
+    const fill = activeSlide.querySelector('.slide-progress-fill');
+    slideTimer = setInterval(() => {
+      slideProgress += 1.25;
+      if (slideProgress >= 100) slideProgress = 0;
+      if (fill) fill.style.width = `${slideProgress}%`;
+    }, 100);
+  }
+
+  function updateSlider(nextIdx) {
+    stopSlidePlayback();
+    activeIndex = ((nextIdx % TOTAL) + TOTAL) % TOTAL;
+    const prevIdx = (activeIndex - 1 + TOTAL) % TOTAL;
+    const nextIdxSlot = (activeIndex + 1) % TOTAL;
+
+    slides.forEach((slide, idx) => {
+      if (idx === activeIndex) {
+        slide.dataset.pos = 'active';
+      } else if (idx === prevIdx) {
+        slide.dataset.pos = 'prev';
+      } else if (idx === nextIdxSlot) {
+        slide.dataset.pos = 'next';
+      } else {
+        slide.dataset.pos = 'hidden';
+      }
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('is-active', idx === activeIndex);
+    });
+  }
+
+  prevBtn.addEventListener('click', () => updateSlider(activeIndex - 1));
+  nextBtn.addEventListener('click', () => updateSlider(activeIndex + 1));
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => updateSlider(idx));
+  });
+
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', () => {
+      if (idx === activeIndex) {
+        toggleActiveSlidePlay();
+      } else {
+        updateSlider(idx);
+      }
+    });
+  });
+
+  // Touch swipe support on slider
+  let touchStartX = null;
+  sliderStage.addEventListener(
+    'touchstart',
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    },
+    { passive: true }
+  );
+  sliderStage.addEventListener(
+    'touchend',
+    (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        updateSlider(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+      touchStartX = null;
+    },
+    { passive: true }
+  );
+
+  updateSlider(activeIndex);
+
+  /* ========================================================================
+     3. Seat Reservation Modal
+     ======================================================================== */
+  const signupBackdrop = document.getElementById('signup-backdrop');
+  const signupClose = document.getElementById('signup-close');
+  const signupForm = document.getElementById('signup-form');
+  const signupFormWrap = document.getElementById('signup-form-wrap');
+  const signupSuccess = document.getElementById('signup-success');
+  const signupConfirmMsg = document.getElementById('signup-confirm-msg');
+
+  function openSignup() {
+    signupFormWrap.style.display = 'block';
+    signupSuccess.classList.remove('is-visible');
+    signupBackdrop.classList.add('is-open');
+    signupBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('attendee-name')?.focus(), 100);
+  }
+
+  function closeSignup() {
+    signupBackdrop.classList.remove('is-open');
+    signupBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  ['nav-cta', 'hero-cta', 'results-cta'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', openSignup);
+  });
+
+  signupClose.addEventListener('click', closeSignup);
+  signupBackdrop.addEventListener('click', (e) => {
+    if (e.target === signupBackdrop) closeSignup();
+  });
+
+  signupForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('attendee-name').value.trim();
+    const email = document.getElementById('attendee-email').value.trim();
+    signupConfirmMsg.textContent = `Place réservée pour ${name}. Le lien du direct et les prompts Claude ont été envoyés à ${email}.`;
+    signupFormWrap.style.display = 'none';
+    signupSuccess.classList.add('is-visible');
+    signupForm.reset();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && signupBackdrop.classList.contains('is-open')) {
+      closeSignup();
+    } else if (!signupBackdrop.classList.contains('is-open')) {
+      if (e.key === 'ArrowLeft') updateSlider(activeIndex - 1);
+      if (e.key === 'ArrowRight') updateSlider(activeIndex + 1);
+    }
+  });
+})();

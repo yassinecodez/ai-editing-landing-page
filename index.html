@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montage IA avec Claude — Atelier en direct</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D5BFF'/%3E%3Cpath d='M12 9.5L23 16L12 22.5V9.5Z' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Apprends à monter des vidéos virales avec Claude et l'IA pendant un atelier pratique en direct."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       HERO SECTION (Top Faded Grid + Header + VSL + Primary CTA)
+       ==================================================================== -->
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="container">
+      <header class="site-header">
+        <a href="#" class="brand" aria-label="CutLab">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M5.2 3.4L12.6 8L5.2 12.6V3.4Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-name">CutLab</span>
+        </a>
+        <button class="nav-cta" id="nav-cta" type="button">Réserver ma place</button>
+      </header>
+
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="hl-word">Montage IA</span>
+          avec
+          <!-- Official Anthropic Claude Symbol -->
+          <svg
+            class="claude-logo"
+            viewBox="0 0 1024 1024"
+            role="img"
+            aria-label="Claude"
+          >
+            <path
+              fill="currentColor"
+              d="m240.004 659.672l176.117-98.825l2.949-8.613l-2.95-4.76h-8.612l-29.467-1.814l-100.636-2.722l-87.267-3.625l-84.545-4.532l-21.306-4.536l-19.947-26.29l2.038-13.15l17.909-12.013l25.61 2.27l56.669 3.853l84.997 5.89l61.652 3.63l91.347 9.52h14.508l2.038-5.895l-4.987-3.625l-3.853-3.63l-87.943-59.61l-95.2-63.014l-49.862-36.266l-26.973-18.36l-13.6-17.226l-5.892-37.624l24.48-26.974l32.864 2.266l8.385 2.266l33.32 25.611l71.172 55.082l92.934 68.454l13.6 11.33l5.44-3.852l.68-2.718l-6.123-10.203l-50.546-91.344l-53.946-92.933l-24.024-38.528l-6.347-23.125c-2.266-9.52-3.853-17.45-3.853-27.197l27.88-37.856L314.123 64l37.173 4.988l15.643 13.597l23.116 52.815l37.4 83.186l58.028 113.105l16.998 33.544l9.068 31.054l3.398 9.52h5.894v-5.44l4.76-63.69l8.841-78.202l8.613-100.64L546 129.505l14.053-34l27.88-18.36l21.758 10.427l17.909 25.61l-2.494 16.55l-10.651 69.13L593.6 307.208L580 379.743h7.933l9.068-9.068l36.718-48.732l61.652-77.067l27.201-30.598l31.733-33.772l20.4-16.094h38.531l28.336 42.16l-12.693 43.52l-39.667 50.318l-32.868 42.612l-47.145 63.467l-29.467 50.773l2.722 4.08l7.026-.683l106.53-22.661l57.572-10.431l68.679-11.786l31.054 14.508l3.397 14.731l-12.238 30.147l-73.435 18.133l-86.135 17.225L656.61 540.9l-1.587 1.135l1.814 2.266l57.8 5.44l24.707 1.358h60.517l112.654 8.389l29.463 19.488l17.681 23.804l-2.95 18.132l-45.33 23.121l-61.2-14.508l-142.8-34l-48.955-12.24h-6.802v4.08l40.801 39.894l74.798 67.544l93.613 87.039l4.76 21.533l-12.014 17.002l-12.693-1.814l-82.279-61.88l-31.733-27.88l-71.852-60.518h-4.76v6.346l16.546 24.252l87.494 131.466l4.533 40.346l-6.347 13.145l-22.665 7.933l-24.935-4.532l-51.225-71.852l-52.812-80.92l-42.612-72.53l-5.215 2.948l-25.163 270.861l-11.783 13.825L488.88 960l-22.666-17.226l-12.014-27.88l12.014-55.078l14.508-71.852l11.786-57.12l10.651-70.948l6.347-23.572l-.452-1.587l-5.215.68l-53.491 73.442l-81.372 109.931l-64.374 68.903l-15.411 6.122l-26.746-13.828l2.49-24.707l14.964-21.986l89.077-113.332l53.719-70.262l34.683-40.574l-.232-5.895h-2.038L218.47 756.911l-42.16 5.439l-18.133-17.002l2.27-27.877l8.613-9.068l71.172-48.959Z"
+            />
+          </svg>
+          <span class="hl-blue">Claude</span>
+        </h1>
+
+        <p class="hero-sub">
+          Apprends à monter des <strong>vidéos virales</strong> en quelques minutes, pas en plusieurs heures.
+        </p>
+      </div>
+
+      <!-- Clean VSL Player (Zero Tags, Clean Minimal Play Button) -->
+      <div class="vsl-wrap">
+        <div
+          class="vsl-screen"
+          id="vsl-screen"
+          role="button"
+          tabindex="0"
+          aria-label="Lancer la vidéo de présentation"
+        >
+          <img
+            class="vsl-poster"
+            src="assets/vsl-thumb.jpg"
+            alt="Aperçu de l'atelier"
+          />
+          <div class="vsl-scrim"></div>
+
+          <button class="vsl-play-btn" id="vsl-play-btn" type="button" aria-label="Lire la vidéo">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+            </svg>
+          </button>
+
+          <div class="vsl-controls" id="vsl-controls">
+            <button class="vsl-ctrl-btn" id="vsl-toggle" type="button" aria-label="Lecture ou pause">
+              <svg id="vsl-icon-pause" width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                <rect x="3" y="2.5" width="3.5" height="11" rx="1" />
+                <rect x="9.5" y="2.5" width="3.5" height="11" rx="1" />
+              </svg>
+              <svg id="vsl-icon-play" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" style="display:none">
+                <path d="M4.5 2.8L13 8L4.5 13.2V2.8Z" />
+              </svg>
+            </button>
+            <div class="vsl-progress-track" id="vsl-progress-track" role="slider" aria-label="Progression de la vidéo">
+              <div class="vsl-progress-fill" id="vsl-progress-fill"></div>
+            </div>
+            <span class="vsl-time" id="vsl-time">00:00 / 03:42</span>
+          </div>
+        </div>
+
+        <!-- Primary CTA Button Directly Below VSL -->
+        <div class="cta-block">
+          <button class="cta-btn" id="hero-cta" type="button">
+            <span>Rejoindre l'atelier</span>
+            <span class="cta-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+          <p class="cta-meta">Session en direct · Replay et prompts inclus</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       4 RESULT VIDEOS SLIDER + SIDE-TO-SIDE FADED GRIDS
+       ==================================================================== -->
+  <section class="results-section" id="results">
+    <div class="grid-patch grid-scatter-top" aria-hidden="true"></div>
+    <div class="grid-patch grid-side-left" aria-hidden="true"></div>
+    <div class="grid-patch grid-side-right" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          Les vidéos que tu vas <span class="hl-blue">savoir faire</span>
+        </h2>
+        <p class="section-sub">
+          <strong>4 vrais exemples</strong> à reproduire étape par étape avec l'IA.
+        </p>
+      </div>
+
+      <div class="slider-shell" id="results-slider">
+        <button class="slider-arrow slider-prev" id="slider-prev" type="button" aria-label="Vidéo précédente">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="slider-stage" id="slider-stage" aria-live="polite">
+          <div class="video-slide" data-index="0" data-pos="prev">
+            <img src="assets/reel-1.jpg" alt="Exemple vidéo IA 1" />
+            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 1">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+              </svg>
+            </button>
+            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+          </div>
+
+          <div class="video-slide" data-index="1" data-pos="active">
+            <img src="assets/reel-2.jpg" alt="Exemple vidéo IA 2" />
+            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 2">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+              </svg>
+            </button>
+            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+          </div>
+
+          <div class="video-slide" data-index="2" data-pos="next">
+            <img src="assets/reel-3.jpg" alt="Exemple vidéo IA 3" />
+            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 3">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+              </svg>
+            </button>
+            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+          </div>
+
+          <div class="video-slide" data-index="3" data-pos="hidden">
+            <img src="assets/reel-4.jpg" alt="Exemple vidéo IA 4" />
+            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 4">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+              </svg>
+            </button>
+            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+          </div>
+        </div>
+
+        <button class="slider-arrow slider-next" id="slider-next" type="button" aria-label="Vidéo suivante">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="slider-dots" id="slider-dots" aria-label="Navigation des vidéos">
+        <button class="slider-dot" data-dot="0" type="button" aria-label="Voir la vidéo 1"></button>
+        <button class="slider-dot is-active" data-dot="1" type="button" aria-label="Voir la vidéo 2"></button>
+        <button class="slider-dot" data-dot="2" type="button" aria-label="Voir la vidéo 3"></button>
+        <button class="slider-dot" data-dot="3" type="button" aria-label="Voir la vidéo 4"></button>
+      </div>
+
+      <!-- Second Big CTA Button Directly Below the 4 Videos -->
+      <div class="cta-block results-cta">
+        <button class="cta-btn" id="results-cta" type="button">
+          <span>Réserver ma place</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+        <p class="cta-meta">Places limitées · Les 4 modèles inclus</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       FOOTER WITH BOTTOM-UP FADED GRID
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-grid" aria-hidden="true"></div>
+    <div class="container">
+      © 2026 CutLab · Atelier de montage IA
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       SEAT RESERVATION MODAL (EASY FRENCH)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="signup-backdrop" aria-hidden="true">
+    <div class="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+      <button class="signup-close" id="signup-close" type="button" aria-label="Fermer">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div id="signup-form-wrap">
+        <h3 class="signup-title" id="signup-title">Réserver ta place</h3>
+        <p class="signup-sub">Reçois le lien du direct, les prompts Claude et les 4 fichiers du projet.</p>
+
+        <form class="signup-form" id="signup-form">
+          <div class="field">
+            <label for="attendee-name">Prénom</label>
+            <input id="attendee-name" type="text" placeholder="Alex" required />
+          </div>
+          <div class="field">
+            <label for="attendee-email">Adresse e-mail</label>
+            <input id="attendee-email" type="email" placeholder="alex@studio.com" required />
+          </div>
+          <button class="cta-btn signup-submit" type="submit">
+            Confirmer ma place →
+          </button>
+        </form>
+      </div>
+
+      <div class="signup-success" id="signup-success">
+        <div class="success-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="signup-title">C'est confirmé</h3>
+        <p class="signup-sub" id="signup-confirm-msg">
+          On vient d'envoyer ton invitation par e-mail.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
