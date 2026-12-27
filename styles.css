@@ -205,28 +205,12 @@ img {
   pointer-events: none;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 18' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M3 13.2C54 5.4 122 4.2 174 7.4C194 8.6 207 9.8 217 8.4' stroke='%231D5BFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 18' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M3 13.2C40 7.6 76 5.8 108 6.1' stroke='%231D5BFF' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M156 7.0C179 7.6 199 8.9 217 7.8' stroke='%231D5BFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .hl-blue::after {
   bottom: -0.14em;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 18' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M3 11.8C42 13.8 102 4.6 157 8.8' stroke='%231D5BFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-
-/* White ink-skip separation aura around descender "g" so the pen line breaks cleanly */
-.ink-cut {
-  position: relative;
-  z-index: 2;
-  text-shadow:
-    -6px 0 0 #ffffff,
-     6px 0 0 #ffffff,
-    -6px 3px 0 #ffffff,
-     6px 3px 0 #ffffff,
-    -5px 5px 0 #ffffff,
-     5px 5px 0 #ffffff,
-     0 6px 0 #ffffff,
-    -3px -1px 0 #ffffff,
-     3px -1px 0 #ffffff;
 }
 
 /* Claude brand word matching the official Claude logo color, no underline */
