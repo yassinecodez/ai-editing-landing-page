@@ -190,6 +190,7 @@ img {
   font-weight: 600;
   color: var(--blue);
   text-decoration: none;
+  isolation: isolate;
 }
 
 .hl-word::after,
@@ -200,6 +201,7 @@ img {
   right: -0.02em;
   bottom: -0.14em;
   height: 0.24em;
+  z-index: 0;
   pointer-events: none;
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -208,6 +210,28 @@ img {
 
 .hl-blue::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 18' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M3 11.8C42 13.8 102 4.6 157 8.8' stroke='%231D5BFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* White ink-skip separation aura around descender "g" so the pen line breaks cleanly */
+.ink-cut {
+  position: relative;
+  z-index: 2;
+  text-shadow:
+    -4px 0 0 #ffffff,
+     4px 0 0 #ffffff,
+    -4px 2px 0 #ffffff,
+     4px 2px 0 #ffffff,
+    -3px 4px 0 #ffffff,
+     3px 4px 0 #ffffff,
+     0 4px 0 #ffffff,
+    -2px -1px 0 #ffffff,
+     2px -1px 0 #ffffff;
+}
+
+/* Claude brand word matching the official Claude logo color, no underline */
+.hl-claude {
+  font-weight: 600;
+  color: #d97757;
 }
 
 /* Official Claude Starburst Mark Inline Between Text */
