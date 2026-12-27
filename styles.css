@@ -69,6 +69,15 @@ button {
   color: inherit;
 }
 
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -359,7 +368,7 @@ img {
 }
 
 .hl-blue::after {
-  bottom: -0.14em;
+  bottom: -0.21em;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 18' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M3 11.8C42 13.8 102 4.6 157 8.8' stroke='%231D5BFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
