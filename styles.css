@@ -185,12 +185,29 @@ img {
 
 .hl-word,
 .hl-blue {
+  position: relative;
+  display: inline-block;
   font-weight: 600;
   color: var(--blue);
-  text-decoration: underline dotted rgba(29, 91, 255, 0.72);
-  text-decoration-thickness: 2.5px;
-  text-underline-offset: 0.18em;
-  text-decoration-skip-ink: none;
+  text-decoration: none;
+}
+
+.hl-word::after,
+.hl-blue::after {
+  content: '';
+  position: absolute;
+  left: -0.02em;
+  right: -0.02em;
+  bottom: -0.14em;
+  height: 0.24em;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 18' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M3 13.2C54 5.4 122 4.2 174 7.4C194 8.6 207 9.8 217 8.4' stroke='%231D5BFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.hl-blue::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 18' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M3 11.8C42 13.8 102 4.6 157 8.8' stroke='%231D5BFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* Official Claude Starburst Mark Inline Between Text */
@@ -210,16 +227,28 @@ img {
   line-height: 1.6;
   color: var(--ink-muted);
   max-width: 480px;
-  margin: 16px auto 0;
+  margin: 22px auto 0;
 }
 
 .hero-sub strong {
+  position: relative;
+  display: inline-block;
   font-weight: 500;
   color: var(--ink);
-  text-decoration: underline dotted rgba(29, 91, 255, 0.55);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.22em;
-  text-decoration-skip-ink: none;
+  text-decoration: none;
+}
+
+.hero-sub strong::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -4px;
+  height: 8px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 12' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M2 8.8C48 3.8 124 3.4 178 7.6' stroke='%231D5BFF' stroke-opacity='0.78' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* ==========================================================================
@@ -509,12 +538,24 @@ img {
 }
 
 .section-sub strong {
+  position: relative;
+  display: inline-block;
   font-weight: 500;
   color: var(--ink);
-  text-decoration: underline dotted rgba(29, 91, 255, 0.55);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.22em;
-  text-decoration-skip-ink: none;
+  text-decoration: none;
+}
+
+.section-sub strong::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -4px;
+  height: 8px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 12' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M2 8.8C48 3.8 124 3.4 178 7.6' stroke='%231D5BFF' stroke-opacity='0.78' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* Slider Shell (Works at Every Viewport Width — Never Stacks Vertically) */
