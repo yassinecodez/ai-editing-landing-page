@@ -1,6 +1,7 @@
 /* ==========================================================================
-   AI Editing with Claude — Minimal White & Blue Landing Page
+   Montage IA avec Claude — Full Landing Page (White & Blue Minimal System)
    Self-hosted Variable Fonts: Space Grotesk (Titles) & Inter (Subtext / UI)
+   Zero Glow Effects · Hand-Drawn Pen Accents · Architectural Faded Grids
    ========================================================================== */
 
 @font-face {
@@ -22,12 +23,14 @@
 :root {
   --bg: #ffffff;
   --surface: #f7f9fc;
+  --surface-tint: #f5f8ff;
   --ink: #0f172a;
   --ink-muted: #5b6880;
   --ink-subtle: #8b96aa;
   --blue: #1d5bff;
   --blue-hover: #1448d6;
   --blue-soft: #eef4ff;
+  --claude: #d97757;
   --border: #e5ebf3;
   --grid-line: rgba(29, 91, 255, 0.08);
 
@@ -72,7 +75,126 @@ img {
 }
 
 /* ==========================================================================
-   Hero Section & Top Faded Grid Background (Zero Glows)
+   Shared Layout & Architectural Faded Grids (Zero Glows)
+   ========================================================================== */
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.grid-patch {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.grid-side-left {
+  top: 72px;
+  left: 0;
+  width: 56%;
+  height: 440px;
+  background-position: left top;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.grid-side-right {
+  bottom: 24px;
+  right: 0;
+  width: 54%;
+  height: 400px;
+  background-position: right bottom;
+  -webkit-mask-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.grid-scatter-top {
+  top: 8px;
+  right: 8%;
+  width: 340px;
+  height: 240px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.28) 48%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.28) 48%,
+    transparent 76%
+  );
+}
+
+.grid-side-soft-left {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 44%;
+  height: 320px;
+  background-position: left center;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 98%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 98%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.grid-side-soft-right {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 44%;
+  height: 340px;
+  background-position: right center;
+  -webkit-mask-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 98%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 98%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ==========================================================================
+   Hero Section & Top Faded Grid Background
    ========================================================================== */
 
 .hero {
@@ -108,20 +230,12 @@ img {
   );
 }
 
-.container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Minimal Header */
+/* Minimal Header + Live Countdown */
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   padding: 24px 0 0;
 }
 
@@ -150,14 +264,49 @@ img {
   letter-spacing: -0.02em;
 }
 
+.header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+}
+
+.countdown-icon {
+  display: inline-flex;
+  color: var(--blue);
+}
+
+.cd-unit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
 .nav-cta {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--ink);
   background: #ffffff;
   border: 1px solid var(--border);
-  padding: 8px 16px;
+  padding: 7px 15px;
   border-radius: 999px;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -167,11 +316,11 @@ img {
   color: var(--blue);
 }
 
-/* Refined Space Grotesk Headline (Clean, Not Overly Bold) */
+/* Refined Space Grotesk Headline */
 .hero-copy {
   text-align: center;
   max-width: 780px;
-  margin: 44px auto 30px;
+  margin: 42px auto 30px;
 }
 
 .hero-title {
@@ -193,6 +342,7 @@ img {
   isolation: isolate;
 }
 
+/* Split hand-drawn SVG pen line cleanly around "g" in Montage IA */
 .hl-word::after,
 .hl-blue::after {
   content: '';
@@ -216,17 +366,16 @@ img {
 /* Claude brand word matching the official Claude logo color, no underline */
 .hl-claude {
   font-weight: 600;
-  color: #d97757;
+  color: var(--claude);
 }
 
-/* Official Claude Starburst Mark Inline Between Text */
 .claude-logo {
   display: inline-block;
   width: 0.86em;
   height: 0.86em;
   vertical-align: -0.12em;
   margin: 0 0.06em 0 0.04em;
-  color: #d97757;
+  color: var(--claude);
 }
 
 .hero-sub {
@@ -235,11 +384,12 @@ img {
   font-size: clamp(0.98rem, 1.6vw, 1.12rem);
   line-height: 1.6;
   color: var(--ink-muted);
-  max-width: 480px;
+  max-width: 500px;
   margin: 22px auto 0;
 }
 
-.hero-sub strong {
+.hero-sub strong,
+.section-sub strong {
   position: relative;
   display: inline-block;
   font-weight: 500;
@@ -247,7 +397,8 @@ img {
   text-decoration: none;
 }
 
-.hero-sub strong::after {
+.hero-sub strong::after,
+.section-sub strong::after {
   content: '';
   position: absolute;
   left: -1px;
@@ -261,7 +412,7 @@ img {
 }
 
 /* ==========================================================================
-   VSL Video Player (Clean, No Tags, Classic Minimal Play Button, No Glow)
+   VSL Video Player (Clean, No Tags, Classic Minimal Play Button)
    ========================================================================== */
 
 .vsl-wrap {
@@ -284,7 +435,6 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .vsl-scrim {
@@ -303,7 +453,6 @@ img {
   background: rgba(15, 23, 42, 0.08);
 }
 
-/* Clean, Classic Minimal Play Button (No Outer Halo Ring, No Glow) */
 .vsl-play-btn {
   position: absolute;
   top: 50%;
@@ -337,7 +486,6 @@ img {
   pointer-events: none;
 }
 
-/* Clean Minimal Playback Bar (Only Shown Once Playing) */
 .vsl-controls {
   position: absolute;
   left: 14px;
@@ -393,7 +541,7 @@ img {
 }
 
 /* ==========================================================================
-   Flat Clean CTA Buttons (Zero Glow Effects)
+   Flat Clean CTA Buttons & Social Proof (Zero Glow Effects)
    ========================================================================== */
 
 .cta-block {
@@ -430,6 +578,15 @@ img {
   transform: translateY(0);
 }
 
+.cta-btn-white {
+  background: #ffffff;
+  color: var(--blue);
+}
+
+.cta-btn-white:hover {
+  background: #f0f5ff;
+}
+
 .cta-arrow {
   display: inline-flex;
   transition: transform 0.2s ease;
@@ -446,128 +603,100 @@ img {
   color: var(--ink-subtle);
 }
 
+/* Compact Rating Proof Strip (Prototype Element) */
+.proof-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.proof-avatars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.proof-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.proof-avatar + .proof-avatar {
+  margin-left: -8px;
+}
+
+.proof-avatar-mid {
+  background: #dbeafe;
+}
+
+.proof-avatar-end {
+  background: #e2e8f0;
+  color: var(--ink);
+}
+
+.proof-info {
+  text-align: left;
+  line-height: 1.25;
+}
+
+.proof-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #f59e0b;
+}
+
+.proof-text {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.proof-text strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 /* ==========================================================================
    4 Result Videos — Stacked Reference Slider (1 Front + 2 Behind + Arrows)
-   Static Clean Video Cards: Zero Emojis, Zero Tags, Zero Texts, Zero Glow
    ========================================================================== */
 
 .results-section {
   position: relative;
   overflow: hidden;
-  padding: 76px 0 72px;
-}
-
-/* Shared architectural grid background utility */
-.grid-patch {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 52px 52px;
-}
-
-/* Left-to-right faded grid behind the video slider */
-.grid-side-left {
-  top: 72px;
-  left: 0;
-  width: 56%;
-  height: 440px;
-  background-position: left top;
-  -webkit-mask-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
-    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
-    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-composite: intersect;
-}
-
-/* Right-to-left offset faded grid across the opposite side */
-.grid-side-right {
-  bottom: 24px;
-  right: 0;
-  width: 54%;
-  height: 400px;
-  background-position: right bottom;
-  -webkit-mask-image:
-    linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
-    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 96%),
-    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-composite: intersect;
-}
-
-/* Subtle scattered grid accent patch near the upper-right transition */
-.grid-scatter-top {
-  top: 8px;
-  right: 8%;
-  width: 340px;
-  height: 240px;
-  background-position: center;
-  -webkit-mask-image: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0.78) 0%,
-    rgba(0, 0, 0, 0.28) 48%,
-    transparent 76%
-  );
-  mask-image: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0.78) 0%,
-    rgba(0, 0, 0, 0.28) 48%,
-    transparent 76%
-  );
+  padding: 76px 0 84px;
 }
 
 .section-header {
   text-align: center;
-  max-width: 520px;
+  max-width: 560px;
   margin: 0 auto 44px;
 }
 
 .section-title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.85rem, 3.8vw, 2.7rem);
   line-height: 1.14;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
 
 .section-sub {
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: var(--font-body);
   font-weight: 300;
   font-size: 1rem;
   color: var(--ink-muted);
 }
 
-.section-sub strong {
-  position: relative;
-  display: inline-block;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.section-sub strong::after {
-  content: '';
-  position: absolute;
-  left: -1px;
-  right: -1px;
-  bottom: -4px;
-  height: 8px;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 12' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M2 8.8C48 3.8 124 3.4 178 7.6' stroke='%231D5BFF' stroke-opacity='0.78' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-
-/* Slider Shell (Works at Every Viewport Width — Never Stacks Vertically) */
 .slider-shell {
   position: relative;
   display: flex;
@@ -587,7 +716,6 @@ img {
   justify-content: center;
 }
 
-/* Clean Static 9:16 Video Card */
 .video-slide {
   position: absolute;
   width: clamp(185px, 38vw, 268px);
@@ -609,7 +737,6 @@ img {
   pointer-events: none;
 }
 
-/* Front Active Center Video */
 .video-slide[data-pos="active"] {
   z-index: 3;
   opacity: 1;
@@ -618,7 +745,6 @@ img {
   box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
 }
 
-/* Left Behind Video */
 .video-slide[data-pos="prev"] {
   z-index: 2;
   opacity: 0.96;
@@ -626,7 +752,6 @@ img {
   cursor: pointer;
 }
 
-/* Right Behind Video */
 .video-slide[data-pos="next"] {
   z-index: 2;
   opacity: 0.96;
@@ -634,7 +759,6 @@ img {
   cursor: pointer;
 }
 
-/* 4th Video Tucked Behind Stack Until Slid Into View */
 .video-slide[data-pos="hidden"] {
   z-index: 1;
   opacity: 0;
@@ -642,7 +766,6 @@ img {
   pointer-events: none;
 }
 
-/* Dim Side Cards Slightly So Front Active Video Stands Out */
 .video-slide::after {
   content: '';
   position: absolute;
@@ -657,7 +780,6 @@ img {
   background: rgba(15, 23, 42, 0.16);
 }
 
-/* Minimal Play/Pause Icon on Center Active Video Only */
 .slide-play-btn {
   position: absolute;
   top: 50%;
@@ -701,7 +823,6 @@ img {
   margin-left: 0;
 }
 
-/* Minimal Thin Bottom Progress Line Only While Active Slide Is Playing */
 .slide-progress {
   position: absolute;
   left: 0;
@@ -724,7 +845,6 @@ img {
   background: #ffffff;
 }
 
-/* Clean Left / Right Slider Arrows (Zero Glow) */
 .slider-arrow {
   position: absolute;
   top: 50%;
@@ -755,7 +875,6 @@ img {
   right: 0;
 }
 
-/* Subtle 4-Dot Pagination */
 .slider-dots {
   display: flex;
   align-items: center;
@@ -778,19 +897,430 @@ img {
 }
 
 .results-cta {
-  margin-top: 40px;
+  margin-top: 36px;
 }
 
 /* ==========================================================================
-   Minimal Footer with Bottom-Up Faded Grid
+   Section 3: Ce que vous emportez (3 Clean Outcome Cards)
+   ========================================================================== */
+
+.takeaways-section {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 88px;
+}
+
+.section-heading-left {
+  max-width: 620px;
+  margin-bottom: 34px;
+}
+
+.section-heading-left .section-title {
+  text-align: left;
+  font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+}
+
+.takeaways-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.takeaway-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+.step-badge {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+}
+
+.takeaway-card p {
+  font-size: 0.94rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.takeaway-card strong {
+  font-weight: 600;
+  color: var(--blue);
+}
+
+/* ==========================================================================
+   Section 4: Le déroulé (2-Column 4-Hour Schedule Timeline)
+   ========================================================================== */
+
+.schedule-section {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0;
+  background: var(--surface-tint);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.col-copy .section-title {
+  text-align: left;
+  font-size: clamp(1.85rem, 3.4vw, 2.45rem);
+}
+
+.col-lead {
+  margin-top: 14px;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 380px;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 15px;
+  width: 1.5px;
+  background: rgba(29, 91, 255, 0.2);
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.timeline-num {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+}
+
+.timeline-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.timeline-head h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.timeline-duration {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.timeline-item p {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Section 5: Pour qui ? (2-Column Audience Checklist)
+   ========================================================================== */
+
+.audience-section {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0 64px;
+}
+
+.check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.check-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+}
+
+/* ==========================================================================
+   Section 6: Pricing Card (Solid Cobalt Blue, Zero Glow, Claude Notice)
+   ========================================================================== */
+
+.pricing-section {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 0 92px;
+}
+
+.pricing-card {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 46px 40px 42px;
+  border-radius: 24px;
+  background: var(--blue);
+  color: #ffffff;
+  text-align: center;
+}
+
+.pricing-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pricing-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.4vw, 2.25rem);
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.pricing-amount {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.pricing-next {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.claude-notice {
+  margin: 28px auto 26px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.claude-notice-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--claude);
+  display: grid;
+  place-items: center;
+}
+
+.claude-notice-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.claude-notice p {
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.claude-notice strong {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pricing-guarantee {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pricing-guarantee strong {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Section 7: FAQ Accordion ("Vos questions")
+   ========================================================================== */
+
+.faq-section {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0 80px;
+}
+
+.faq-list {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.faq-item.is-open {
+  border-color: rgba(29, 91, 255, 0.35);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 19px 22px;
+  text-align: left;
+}
+
+.faq-q-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.faq-num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.faq-q {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.faq-plus {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.faq-item.is-open .faq-plus {
+  transform: rotate(45deg);
+  color: var(--blue);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease;
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-panel-inner p {
+  padding: 0 22px 20px 54px;
+  font-size: 0.91rem;
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Footer with Bottom-Up Faded Grid & Disclaimers
    ========================================================================== */
 
 .site-footer {
   position: relative;
   overflow: hidden;
-  padding: 108px 0 36px;
+  padding: 104px 0 42px;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 300;
   color: var(--ink-subtle);
 }
@@ -798,7 +1328,7 @@ img {
 .footer-grid {
   position: absolute;
   inset: auto 0 0 0;
-  height: 220px;
+  height: 240px;
   pointer-events: none;
   z-index: 0;
   background-image:
@@ -820,6 +1350,37 @@ img {
     rgba(0, 0, 0, 0.14) 76%,
     rgba(0, 0, 0, 0) 100%
   );
+}
+
+.footer-brand {
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.footer-disclaimer {
+  max-width: 620px;
+  margin: 0 auto 12px;
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--ink-subtle);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 0.76rem;
+}
+
+.footer-links a:hover {
+  color: var(--blue);
 }
 
 /* ==========================================================================
@@ -949,12 +1510,34 @@ img {
 }
 
 /* ==========================================================================
-   Responsive Tuning (Keeps 1-Front + 2-Behind Slider Intact on All Widths)
+   Responsive Breakpoints
    ========================================================================== */
+
+@media (max-width: 820px) {
+  .takeaways-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+}
 
 @media (max-width: 600px) {
   .hero-copy {
     margin: 34px auto 24px;
+  }
+
+  .cd-unit {
+    min-width: 32px;
+    height: 26px;
+    padding: 0 5px;
+    font-size: 0.72rem;
   }
 
   .vsl-play-btn {
@@ -974,7 +1557,7 @@ img {
   }
 
   .results-section {
-    padding: 58px 0 76px;
+    padding: 58px 0 68px;
   }
 
   .slider-shell {
@@ -997,5 +1580,18 @@ img {
 
   .video-slide[data-pos="next"] {
     transform: translateX(46%) scale(0.84) rotate(3deg);
+  }
+
+  .pricing-card {
+    padding: 36px 22px 32px;
+  }
+
+  .claude-notice {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .faq-panel-inner p {
+    padding: 0 18px 18px 22px;
   }
 }

@@ -11,13 +11,13 @@
   />
   <meta
     name="description"
-    content="Apprends à monter des vidéos virales avec Claude et l'IA pendant un atelier pratique en direct."
+    content="Apprenez à monter des vidéos virales avec Claude et l'IA en 4 heures en direct, même en partant de zéro."
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- ====================================================================
-       HERO SECTION (Top Faded Grid + Header + VSL + Primary CTA)
+       1. HERO SECTION (Top Faded Grid + Countdown Header + VSL + Primary CTA)
        ==================================================================== -->
   <section class="hero">
     <div class="hero-grid" aria-hidden="true"></div>
@@ -32,7 +32,22 @@
           </span>
           <span class="brand-name">CutLab</span>
         </a>
-        <button class="nav-cta" id="nav-cta" type="button">Réserver ma place</button>
+
+        <div class="header-right">
+          <div class="countdown" aria-label="Compte à rebours avant le prochain atelier">
+            <span class="countdown-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M10 6V10L12.6 11.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="cd-unit" id="cd-days">13j</span>
+            <span class="cd-unit" id="cd-hours">16h</span>
+            <span class="cd-unit" id="cd-mins">04m</span>
+            <span class="cd-unit" id="cd-secs">40s</span>
+          </div>
+          <button class="nav-cta" id="nav-cta" type="button">Réserver ma place</button>
+        </div>
       </header>
 
       <div class="hero-copy">
@@ -55,11 +70,11 @@
         </h1>
 
         <p class="hero-sub">
-          Apprends à monter des <strong>vidéos virales</strong> en quelques minutes, pas en plusieurs heures.
+          Apprenez à monter des <strong>vidéos virales</strong> en quelques minutes, même en partant de zéro.
         </p>
       </div>
 
-      <!-- Clean VSL Player (Zero Tags, Clean Minimal Play Button) -->
+      <!-- Clean VSL Player (Zero Tags, Classic Minimal Play Button) -->
       <div class="vsl-wrap">
         <div
           class="vsl-screen"
@@ -108,14 +123,14 @@
               </svg>
             </span>
           </button>
-          <p class="cta-meta">Session en direct · Replay et prompts inclus</p>
+          <p class="cta-meta">4 heures en direct · Replay et prompts inclus</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ====================================================================
-       4 RESULT VIDEOS SLIDER + SIDE-TO-SIDE FADED GRIDS
+       2. 4 RESULT VIDEOS SLIDER + SIDE-TO-SIDE FADED GRIDS + SOCIAL PROOF
        ==================================================================== -->
   <section class="results-section" id="results">
     <div class="grid-patch grid-scatter-top" aria-hidden="true"></div>
@@ -125,10 +140,10 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">
-          Les vidéos que tu vas <span class="hl-blue">savoir faire</span>
+          Les vidéos que vous allez <span class="hl-blue">savoir faire</span>
         </h2>
         <p class="section-sub">
-          <strong>4 vrais exemples</strong> à reproduire étape par étape avec l'IA.
+          <strong>4 vrais exemples</strong> créés avec l'IA, à reproduire pendant le workshop.
         </p>
       </div>
 
@@ -195,7 +210,7 @@
         <button class="slider-dot" data-dot="3" type="button" aria-label="Voir la vidéo 4"></button>
       </div>
 
-      <!-- Second Big CTA Button Directly Below the 4 Videos -->
+      <!-- Second Big CTA Button + Rating Social Proof -->
       <div class="cta-block results-cta">
         <button class="cta-btn" id="results-cta" type="button">
           <span>Réserver ma place</span>
@@ -205,23 +220,347 @@
             </svg>
           </span>
         </button>
-        <p class="cta-meta">Places limitées · Les 4 modèles inclus</p>
+
+        <div class="proof-row" aria-label="Note 4,9 sur 5 basée sur plus de 1 500 apprenants">
+          <div class="proof-avatars" aria-hidden="true">
+            <span class="proof-avatar">SA</span>
+            <span class="proof-avatar proof-avatar-mid">YM</span>
+            <span class="proof-avatar proof-avatar-end">KL</span>
+          </div>
+          <div class="proof-info">
+            <div class="proof-stars" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+            </div>
+            <p class="proof-text"><strong>4,9/5</strong> · 1 500+ apprenants</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ====================================================================
-       FOOTER WITH BOTTOM-UP FADED GRID
+       3. CE QUE VOUS EMPORTEZ (3 Outcome Cards)
+       ==================================================================== -->
+  <section class="takeaways-section" id="takeaways">
+    <div class="container">
+      <div class="section-heading-left">
+        <p class="eyebrow">Ce que vous emportez</p>
+        <h2 class="section-title">
+          Dimanche soir, vos vidéos sont <span class="hl-blue">prêtes.</span>
+        </h2>
+      </div>
+
+      <div class="takeaways-grid">
+        <article class="takeaway-card">
+          <span class="step-badge">1</span>
+          <p><strong>3 vidéos courtes</strong> montées pour votre business, prêtes à publier.</p>
+        </article>
+        <article class="takeaway-card">
+          <span class="step-badge">2</span>
+          <p>Une <strong>méthode simple</strong> à refaire chaque semaine, sans attendre personne.</p>
+        </article>
+        <article class="takeaway-card">
+          <span class="step-badge">3</span>
+          <p>Nos <strong>prompts, templates</strong> et le replay complet du workshop.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       4. LE DÉROULÉ (4-Hour Live Schedule Timeline)
+       ==================================================================== -->
+  <section class="schedule-section" id="schedule">
+    <div class="grid-patch grid-side-soft-right" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="two-col">
+        <div class="col-copy">
+          <p class="eyebrow">Le déroulé</p>
+          <h2 class="section-title">
+            Vous montez,<br />on vous <span class="hl-blue">guide.</span>
+          </h2>
+          <p class="col-lead">
+            4 heures en direct sur Google Meet, avec une pause de 15 min au milieu.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-num">1</span>
+            <div>
+              <div class="timeline-head">
+                <h3>Préparer</h3>
+                <span class="timeline-duration">1 h 15</span>
+              </div>
+              <p>Outils prêts, puis hooks, script et plan de montage avec l'IA.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-num">2</span>
+            <div>
+              <div class="timeline-head">
+                <h3>Monter ensemble</h3>
+                <span class="timeline-duration">1 h</span>
+              </div>
+              <p>Votre première vidéo, étape par étape.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-num">3</span>
+            <div>
+              <div class="timeline-head">
+                <h3>Monter vous-même</h3>
+                <span class="timeline-duration">1 h</span>
+              </div>
+              <p>Deux autres vidéos, avec notre aide en direct.</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-num">4</span>
+            <div>
+              <div class="timeline-head">
+                <h3>Repartir autonome</h3>
+                <span class="timeline-duration">30 min</span>
+              </div>
+              <p>Feedback sur vos vidéos et routine de publication.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       5. POUR QUI ? (Audience Checklist)
+       ==================================================================== -->
+  <section class="audience-section" id="audience">
+    <div class="grid-patch grid-side-soft-left" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="two-col">
+        <div class="col-copy">
+          <p class="eyebrow">Pour qui ?</p>
+          <h2 class="section-title">
+            Pour les entrepreneurs qui veulent publier <span class="hl-blue">sans dépendre</span> de personne.
+          </h2>
+        </div>
+
+        <ul class="check-list">
+          <li>
+            <span class="check-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8.2 14.7L16.2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>Vous avez un business et des produits ou services à montrer.</span>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8.2 14.7L16.2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>Vos vidéos dorment dans votre téléphone.</span>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5L8.2 14.7L16.2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>Vous débutez en montage, ou vous dépendez d'un monteur.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       6. PRICING / OFFER CARD (490 DH + Claude Requirement Notice)
+       ==================================================================== -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="pricing-card">
+        <p class="pricing-kicker">Édition fondatrice · 10 places</p>
+        <h2 class="pricing-title">Réservez votre dimanche.</h2>
+        <div class="pricing-amount">490 DH</div>
+        <p class="pricing-next">Prochaines éditions : 690 DH</p>
+
+        <div class="claude-notice">
+          <span class="claude-notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 1024 1024">
+              <path
+                fill="currentColor"
+                d="m240.004 659.672l176.117-98.825l2.949-8.613l-2.95-4.76h-8.612l-29.467-1.814l-100.636-2.722l-87.267-3.625l-84.545-4.532l-21.306-4.536l-19.947-26.29l2.038-13.15l17.909-12.013l25.61 2.27l56.669 3.853l84.997 5.89l61.652 3.63l91.347 9.52h14.508l2.038-5.895l-4.987-3.625l-3.853-3.63l-87.943-59.61l-95.2-63.014l-49.862-36.266l-26.973-18.36l-13.6-17.226l-5.892-37.624l24.48-26.974l32.864 2.266l8.385 2.266l33.32 25.611l71.172 55.082l92.934 68.454l13.6 11.33l5.44-3.852l.68-2.718l-6.123-10.203l-50.546-91.344l-53.946-92.933l-24.024-38.528l-6.347-23.125c-2.266-9.52-3.853-17.45-3.853-27.197l27.88-37.856L314.123 64l37.173 4.988l15.643 13.597l23.116 52.815l37.4 83.186l58.028 113.105l16.998 33.544l9.068 31.054l3.398 9.52h5.894v-5.44l4.76-63.69l8.841-78.202l8.613-100.64L546 129.505l14.053-34l27.88-18.36l21.758 10.427l17.909 25.61l-2.494 16.55l-10.651 69.13L593.6 307.208L580 379.743h7.933l9.068-9.068l36.718-48.732l61.652-77.067l27.201-30.598l31.733-33.772l20.4-16.094h38.531l28.336 42.16l-12.693 43.52l-39.667 50.318l-32.868 42.612l-47.145 63.467l-29.467 50.773l2.722 4.08l7.026-.683l106.53-22.661l57.572-10.431l68.679-11.786l31.054 14.508l3.397 14.731l-12.238 30.147l-73.435 18.133l-86.135 17.225L656.61 540.9l-1.587 1.135l1.814 2.266l57.8 5.44l24.707 1.358h60.517l112.654 8.389l29.463 19.488l17.681 23.804l-2.95 18.132l-45.33 23.121l-61.2-14.508l-142.8-34l-48.955-12.24h-6.802v4.08l40.801 39.894l74.798 67.544l93.613 87.039l4.76 21.533l-12.014 17.002l-12.693-1.814l-82.279-61.88l-31.733-27.88l-71.852-60.518h-4.76v6.346l16.546 24.252l87.494 131.466l4.533 40.346l-6.347 13.145l-22.665 7.933l-24.935-4.532l-51.225-71.852l-52.812-80.92l-42.612-72.53l-5.215 2.948l-25.163 270.861l-11.783 13.825L488.88 960l-22.666-17.226l-12.014-27.88l12.014-55.078l14.508-71.852l11.786-57.12l10.651-70.948l6.347-23.572l-.452-1.587l-5.215.68l-53.491 73.442l-81.372 109.931l-64.374 68.903l-15.411 6.122l-26.746-13.828l2.49-24.707l14.964-21.986l89.077-113.332l53.719-70.262l34.683-40.574l-.232-5.895h-2.038L218.47 756.911l-42.16 5.439l-18.133-17.002l2.27-27.877l8.613-9.068l71.172-48.959Z"
+              />
+            </svg>
+          </span>
+          <p>
+            <strong>Un abonnement Claude payant est obligatoire pour participer.</strong> C'est l'outil IA du workshop. Il n'est pas inclus dans le prix.
+          </p>
+        </div>
+
+        <button class="cta-btn cta-btn-white" id="pricing-cta" type="button">
+          <span>Réserver ma place</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+
+        <p class="pricing-guarantee">
+          <strong>Une vidéo terminée, ou la prochaine session offerte.</strong> Il suffit d'avoir fait la préparation et suivi les 4 heures.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       7. FAQ ACCORDION ("Vos questions")
+       ==================================================================== -->
+  <section class="faq-section" id="faq">
+    <div class="grid-patch grid-side-soft-right" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Vos <span class="hl-blue">questions</span></h2>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-num">01/</span>
+              <span class="faq-q">Je suis débutant, c'est pour moi ?</span>
+            </span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Oui, l'atelier est pensé pour partir de zéro. On installe tout ensemble dès la première heure, puis vous montez votre première vidéo étape par étape en direct avec nous.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-num">02/</span>
+              <span class="faq-q">De quoi ai-je besoin ?</span>
+            </span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Un ordinateur (Mac ou Windows), une connexion internet stable pour Google Meet, un abonnement Claude payant actif, et quelques rushs filmés simplement avec votre téléphone.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-num">03/</span>
+              <span class="faq-q">Que dois-je préparer ?</span>
+            </span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Rassemblez 3 à 5 vidéos courtes brutes sur votre ordinateur. Dès votre inscription, vous recevez une checklist simple de 5 minutes pour tout préparer avant dimanche.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-num">04/</span>
+              <span class="faq-q">Et si je rate une partie du direct ?</span>
+            </span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Vous recevez l'accès au replay complet du workshop ainsi que tous nos prompts et templates Claude pour revoir chaque étape quand vous voulez.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-num">05/</span>
+              <span class="faq-q">Comment payer ?</span>
+            </span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Après avoir réservé votre place, vous recevez immédiatement le lien de règlement sécurisé par carte bancaire (marocaine ou internationale) ou par virement bancaire.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       8. FOOTER WITH BOTTOM-UP FADED GRID & DISCLAIMERS
        ==================================================================== -->
   <footer class="site-footer">
     <div class="footer-grid" aria-hidden="true"></div>
     <div class="container">
-      © 2026 CutLab · Atelier de montage IA
+      <a href="#" class="brand footer-brand" aria-label="CutLab">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M5.2 3.4L12.6 8L5.2 12.6V3.4Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">CutLab</span>
+      </a>
+      <p class="footer-disclaimer">
+        Ce site est indépendant de Meta et n'est ni affilié à Meta ni approuvé par Meta. Claude est une marque d'Anthropic, sans lien avec CutLab.
+      </p>
+      <div class="footer-links">
+        <a href="#faq">Politique de confidentialité</a>
+        <a href="#faq">Conditions générales</a>
+      </div>
+      <p>© 2026 CutLab · Tous droits réservés.</p>
     </div>
   </footer>
 
   <!-- ====================================================================
-       SEAT RESERVATION MODAL (EASY FRENCH)
+       SEAT RESERVATION MODAL
        ==================================================================== -->
   <div class="modal-backdrop" id="signup-backdrop" aria-hidden="true">
     <div class="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signup-title">
@@ -232,8 +571,8 @@
       </button>
 
       <div id="signup-form-wrap">
-        <h3 class="signup-title" id="signup-title">Réserver ta place</h3>
-        <p class="signup-sub">Reçois le lien du direct, les prompts Claude et les 4 fichiers du projet.</p>
+        <h3 class="signup-title" id="signup-title">Réserver votre place</h3>
+        <p class="signup-sub">Édition fondatrice (490 DH) · Reçois le lien du direct et la checklist de préparation.</p>
 
         <form class="signup-form" id="signup-form">
           <div class="field">
@@ -258,7 +597,7 @@
         </div>
         <h3 class="signup-title">C'est confirmé</h3>
         <p class="signup-sub" id="signup-confirm-msg">
-          On vient d'envoyer ton invitation par e-mail.
+          On vient d'envoyer votre invitation par e-mail.
         </p>
       </div>
     </div>

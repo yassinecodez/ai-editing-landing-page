@@ -5,7 +5,33 @@
     '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>';
 
   /* ========================================================================
-     1. Clean VSL Video Player
+     1. Live Header Countdown Timer
+     ======================================================================== */
+  const cdDays = document.getElementById('cd-days');
+  const cdHours = document.getElementById('cd-hours');
+  const cdMins = document.getElementById('cd-mins');
+  const cdSecs = document.getElementById('cd-secs');
+
+  let remainingSeconds = 13 * 86400 + 16 * 3600 + 4 * 60 + 40;
+  function renderCountdown() {
+    if (!cdDays) return;
+    const d = Math.floor(remainingSeconds / 86400);
+    const h = Math.floor((remainingSeconds % 86400) / 3600);
+    const m = Math.floor((remainingSeconds % 3600) / 60);
+    const s = remainingSeconds % 60;
+    cdDays.textContent = `${String(d).padStart(2, '0')}j`;
+    cdHours.textContent = `${String(h).padStart(2, '0')}h`;
+    cdMins.textContent = `${String(m).padStart(2, '0')}m`;
+    cdSecs.textContent = `${String(s).padStart(2, '0')}s`;
+  }
+  renderCountdown();
+  setInterval(() => {
+    if (remainingSeconds > 0) remainingSeconds -= 1;
+    renderCountdown();
+  }, 1000);
+
+  /* ========================================================================
+     2. Clean VSL Video Player
      ======================================================================== */
   const vslScreen = document.getElementById('vsl-screen');
   const vslPlayBtn = document.getElementById('vsl-play-btn');
@@ -84,7 +110,7 @@
   });
 
   /* ========================================================================
-     2. Stacked 4-Video Slider (1 Front + 2 Behind + Arrows)
+     3. Stacked 4-Video Slider (1 Front + 2 Behind + Arrows)
      ======================================================================== */
   const slides = Array.from(document.querySelectorAll('.video-slide'));
   const dots = Array.from(document.querySelectorAll('.slider-dot'));
@@ -93,7 +119,7 @@
   const sliderStage = document.getElementById('slider-stage');
 
   const TOTAL = slides.length;
-  let activeIndex = 1; // Start with video 2 centered, 1 on left, 3 on right
+  let activeIndex = 1;
   let playingSlide = false;
   let slideProgress = 0;
   let slideTimer = null;
@@ -175,7 +201,6 @@
     });
   });
 
-  // Touch swipe support on slider
   let touchStartX = null;
   sliderStage.addEventListener(
     'touchstart',
@@ -200,7 +225,27 @@
   updateSlider(activeIndex);
 
   /* ========================================================================
-     3. Seat Reservation Modal
+     4. Interactive FAQ Accordion
+     ======================================================================== */
+  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+      faqItems.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ========================================================================
+     5. Seat Reservation Modal
      ======================================================================== */
   const signupBackdrop = document.getElementById('signup-backdrop');
   const signupClose = document.getElementById('signup-close');
@@ -224,7 +269,7 @@
     document.body.style.overflow = '';
   }
 
-  ['nav-cta', 'hero-cta', 'results-cta'].forEach((id) => {
+  ['nav-cta', 'hero-cta', 'results-cta', 'pricing-cta'].forEach((id) => {
     document.getElementById(id)?.addEventListener('click', openSignup);
   });
 
@@ -237,7 +282,7 @@
     e.preventDefault();
     const name = document.getElementById('attendee-name').value.trim();
     const email = document.getElementById('attendee-email').value.trim();
-    signupConfirmMsg.textContent = `Place réservée pour ${name}. Le lien du direct et les prompts Claude ont été envoyés à ${email}.`;
+    signupConfirmMsg.textContent = `Place réservée pour ${name}. Le lien du direct et la checklist de préparation ont été envoyés à ${email}.`;
     signupFormWrap.style.display = 'none';
     signupSuccess.classList.add('is-visible');
     signupForm.reset();
