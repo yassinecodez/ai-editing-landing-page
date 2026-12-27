@@ -183,18 +183,14 @@ img {
   color: var(--ink);
 }
 
-.hl-word {
-  display: inline-block;
-  font-weight: 600;
-  color: var(--blue);
-  background: var(--blue-soft);
-  padding: 0.02em 0.2em 0.05em;
-  border-radius: 10px;
-}
-
+.hl-word,
 .hl-blue {
   font-weight: 600;
   color: var(--blue);
+  text-decoration: underline dotted rgba(29, 91, 255, 0.72);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: none;
 }
 
 /* Official Claude Starburst Mark Inline Between Text */
@@ -220,6 +216,10 @@ img {
 .hero-sub strong {
   font-weight: 500;
   color: var(--ink);
+  text-decoration: underline dotted rgba(29, 91, 255, 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: none;
 }
 
 /* ==========================================================================
@@ -511,6 +511,10 @@ img {
 .section-sub strong {
   font-weight: 500;
   color: var(--ink);
+  text-decoration: underline dotted rgba(29, 91, 255, 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: none;
 }
 
 /* Slider Shell (Works at Every Viewport Width — Never Stacks Vertically) */
