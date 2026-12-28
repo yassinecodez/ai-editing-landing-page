@@ -13,7 +13,7 @@
     name="description"
     content="Montez votre vidéo en direct avec Claude et l'IA en 3 heures, et repartez avec 3 styles vidéo prêts à l'emploi offerts."
   />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- ====================================================================
@@ -322,57 +322,111 @@
       </div>
 
       <div class="takeaways-grid">
+        <!-- Card 1: Rich Cobalt Blue + Flat Timeline Editor UI -->
         <article class="takeaway-card takeaway-card-blue">
           <div class="takeaway-copy">
             <span class="step-badge">1</span>
             <h3>1 vidéo montée en direct</h3>
             <p>Pour votre business, prête à publier dès la fin de la session.</p>
           </div>
-          <img
-            class="takeaway-visual visual-timeline"
-            src="assets/cards/card-timeline.png"
-            alt="Interface de montage vidéo"
-            loading="lazy"
-          />
+          <div class="ui-art ui-timeline" aria-hidden="true">
+            <div class="ut-head">
+              <span class="ut-dot"></span>
+              <span class="ut-dot"></span>
+              <span class="ut-dot"></span>
+              <span class="ut-time">00:42</span>
+            </div>
+            <div class="ut-tracks">
+              <div class="ut-row">
+                <span class="ut-clip ut-blue" style="width:46%"></span>
+                <span class="ut-clip ut-sky" style="width:36%"></span>
+              </div>
+              <div class="ut-row">
+                <span class="ut-clip ut-white" style="width:30%"></span>
+                <span class="ut-clip ut-blue" style="width:52%"></span>
+              </div>
+              <div class="ut-row ut-wave">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <span class="ut-playhead"></span>
+            </div>
+          </div>
         </article>
 
-        <article class="takeaway-card takeaway-card-white">
+        <!-- Card 2: Solid Midnight Navy + 3 Flat Fanned Video Style Cards -->
+        <article class="takeaway-card takeaway-card-dark">
           <div class="takeaway-copy">
             <span class="step-badge">2</span>
             <h3>3 styles vidéo offerts</h3>
             <p>En bonus gratuit, prêts à l'emploi et à réutiliser chaque semaine.</p>
           </div>
-          <img
-            class="takeaway-visual visual-styles"
-            src="assets/cards/card-styles.png"
-            alt="3 styles vidéo prêts à l'emploi"
-            loading="lazy"
-          />
+          <div class="ui-art ui-styles" aria-hidden="true">
+            <div class="us-card us-left">
+              <span class="us-bar"></span>
+              <span class="us-cap"></span>
+              <span class="us-cap short"></span>
+            </div>
+            <div class="us-card us-mid">
+              <span class="us-play">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M9 7L17 12L9 17Z"/></svg>
+              </span>
+              <span class="us-cap"></span>
+              <span class="us-cap short"></span>
+            </div>
+            <div class="us-card us-right">
+              <span class="us-bar"></span>
+              <span class="us-cap"></span>
+              <span class="us-cap short"></span>
+            </div>
+          </div>
         </article>
 
-        <article class="takeaway-card takeaway-card-ice takeaway-card-wide">
+        <!-- Card 3: Bold Azure Blue + Flat Prompt Composer & Replay Badge -->
+        <article class="takeaway-card takeaway-card-azure takeaway-card-wide">
           <div class="takeaway-copy">
             <span class="step-badge">3</span>
             <h3>Prompts, méthode et replay</h3>
             <p>Nos prompts Claude, la méthode simple et le replay complet de l'atelier pour tout refaire à votre rythme.</p>
           </div>
-          <img
-            class="takeaway-visual visual-prompt"
-            src="assets/cards/card-prompt.png"
-            alt="Prompts Claude et replay vidéo"
-            loading="lazy"
-          />
+          <div class="ui-art ui-prompt" aria-hidden="true">
+            <div class="up-card">
+              <div class="up-top">
+                <span class="up-claude-dot"></span>
+                <span class="up-title-bar"></span>
+              </div>
+              <span class="up-line w-90"></span>
+              <span class="up-line w-70"></span>
+              <div class="up-actions">
+                <span class="up-pill"></span>
+                <span class="up-send">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="up-replay">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 4.5v4h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.5 9.2L15.2 12L10.5 14.8V9.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ====================================================================
-       5. LE DÉROULÉ (True Jigsaw Puzzle Blue Card · White Headline Box)
+       5. LE DÉROULÉ (True Randomized Jigsaw Puzzle Silhouette · White Box)
        ==================================================================== -->
   <section class="schedule-section" id="schedule">
     <div class="schedule-card">
-      <div class="schedule-puzzle-bg" aria-hidden="true"></div>
+      <img
+        class="schedule-puzzle-svg"
+        src="assets/puzzle-bg.svg"
+        alt=""
+        aria-hidden="true"
+      />
 
       <div class="schedule-inner">
         <div class="two-col">
