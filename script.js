@@ -322,31 +322,13 @@
     const isMobile = W < 680;
     const cols = isMobile ? 2 : 6;
     const rows = isMobile ? 4 : 3;
+    const radius = isMobile ? 22 : 28;
     const cw = W / cols;
     const ch = H / rows;
-    const r = Math.min(cw, ch) * (isMobile ? 0.105 : 0.15); // Perfectly round knobs!
+    const r = Math.min(cw, ch) * (isMobile ? 0.11 : 0.145);
     const rng = mulberry32(42);
 
-    // Random outward plug heads / inward sockets on left & right edges
-    const leftDirs = isMobile ? [-1, 1, -1, 1] : [-1, 1, -1];
-    const rightDirs = isMobile ? [1, -1, 1, -1] : [1, -1, 1];
-
-    // Outer silhouette: straight top & bottom, real puzzle edges on left & right
-    const outer = [`M 0 0`, `L ${W} 0`];
-    for (let row = 0; row < rows; row++) {
-      const y1 = row * ch;
-      const y2 = y1 + ch;
-      outer.push(puzzleEdgeV(W, y1, y2, rightDirs[row], r, (rng() - 0.5) * 0.08));
-    }
-    outer.push(`L 0 ${H}`);
-    for (let row = rows - 1; row >= 0; row--) {
-      const y1 = (row + 1) * ch;
-      const y2 = row * ch;
-      outer.push(puzzleEdgeV(0, y1, y2, leftDirs[row], r, (rng() - 0.5) * 0.08));
-    }
-    outer.push('Z');
-
-    // Interior randomized seams (never clipped at edges)
+    // Interior randomized jigsaw seams (straight outer edges, rounded card corners)
     const seams = [];
     for (let row = 1; row < rows; row++) {
       const y = row * ch;
@@ -389,20 +371,24 @@
            <stop offset="100%" stop-color="white" stop-opacity="0.65"/>
          </linearGradient>`;
 
-    const bleed = Math.ceil(r * 2.1);
-    puzzleSvg.setAttribute('viewBox', `${-bleed} 0 ${W + bleed * 2} ${H}`);
-    puzzleSvg.style.left = `${-bleed}px`;
-    puzzleSvg.style.width = `${W + bleed * 2}px`;
+    puzzleSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    puzzleSvg.style.left = '0';
+    puzzleSvg.style.width = '100%';
     puzzleSvg.innerHTML = `
       <defs>
         ${gradStops}
+        <clipPath id="puzzleCardClip">
+          <rect x="0" y="0" width="${W}" height="${H}" rx="${radius}" ry="${radius}"/>
+        </clipPath>
         <mask id="puzzleSeamMask">
-          <rect x="${-bleed}" y="0" width="${W + bleed * 2}" height="${H}" fill="url(#puzzleFade)"/>
+          <rect x="0" y="0" width="${W}" height="${H}" fill="url(#puzzleFade)"/>
         </mask>
       </defs>
-      <path d="${outer.join(' ')}" fill="#1D5BFF"/>
-      <g mask="url(#puzzleSeamMask)" fill="none" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        ${seams.map((d) => `<path d="${d}"/>`).join('')}
+      <g clip-path="url(#puzzleCardClip)">
+        <rect x="0" y="0" width="${W}" height="${H}" fill="#1D5BFF"/>
+        <g mask="url(#puzzleSeamMask)" fill="none" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          ${seams.map((d) => `<path d="${d}"/>`).join('')}
+        </g>
       </g>
     `;
   }

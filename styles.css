@@ -1130,18 +1130,18 @@ img {
 
 .schedule-section {
   position: relative;
-  padding: 44px clamp(28px, 4.5vw, 56px);
+  padding: 44px clamp(18px, 4vw, 56px);
   background: var(--bg);
-  overflow-x: clip;
 }
 
 .schedule-card {
   position: relative;
   max-width: 1140px;
   margin: 0 auto;
-  background: transparent;
+  border-radius: 28px;
+  background: var(--blue);
   color: #ffffff;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .schedule-puzzle-svg {
@@ -1151,7 +1151,6 @@ img {
   height: 100%;
   display: block;
   pointer-events: none;
-  overflow: visible;
   z-index: 0;
 }
 
@@ -1362,13 +1361,42 @@ img {
 }
 
 .pricing-card {
-  max-width: 560px;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 46px 40px 42px;
-  border-radius: 24px;
-  background: var(--blue);
   color: #ffffff;
   text-align: center;
+}
+
+.ticket-top {
+  padding: 42px 38px 26px;
+  background: var(--blue);
+  border-radius: 26px 26px 0 0;
+}
+
+.ticket-perforation {
+  position: relative;
+  height: 30px;
+  background:
+    radial-gradient(circle 15px at 0 100%, transparent 14.5px, #1d5bff 15px) left top / 51% 50% no-repeat,
+    radial-gradient(circle 15px at 100% 100%, transparent 14.5px, #1d5bff 15px) right top / 51% 50% no-repeat,
+    radial-gradient(circle 15px at 0 0%, transparent 14.5px, #164fe5 15px) left bottom / 51% 50% no-repeat,
+    radial-gradient(circle 15px at 100% 0%, transparent 14.5px, #164fe5 15px) right bottom / 51% 50% no-repeat;
+}
+
+.ticket-perforation::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  border-top: 2px dashed rgba(255, 255, 255, 0.42);
+  transform: translateY(-50%);
+}
+
+.ticket-stub {
+  padding: 20px 38px 36px;
+  background: #164fe5;
+  border-radius: 0 0 26px 26px;
 }
 
 .pricing-kicker {
@@ -1376,7 +1404,7 @@ img {
   font-size: 0.88rem;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .pricing-title {
@@ -1389,7 +1417,7 @@ img {
 }
 
 .pricing-amount {
-  margin-top: 12px;
+  margin-top: 14px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(3rem, 6vw, 4rem);
@@ -1402,11 +1430,11 @@ img {
   margin-top: 10px;
   font-size: 0.88rem;
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .claude-notice {
-  margin: 28px auto 26px;
+  margin: 0 auto 24px;
   padding: 16px 18px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.11);
@@ -2003,11 +2031,15 @@ img {
   }
 
   .schedule-section {
-    padding: 36px 34px;
+    padding: 36px 18px;
+  }
+
+  .schedule-card {
+    border-radius: 22px;
   }
 
   .schedule-inner {
-    padding: 38px 38px 42px;
+    padding: 34px 24px 38px;
   }
 
   .schedule-head-box {
@@ -2016,7 +2048,17 @@ img {
   }
 
   .pricing-card {
-    padding: 36px 22px 32px;
+    padding: 0;
+  }
+
+  .ticket-top {
+    padding: 34px 22px 22px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .ticket-stub {
+    padding: 18px 22px 28px;
+    border-radius: 0 0 22px 22px;
   }
 
   .claude-notice {
