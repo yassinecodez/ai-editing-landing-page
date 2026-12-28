@@ -401,6 +401,87 @@
   }
 
   /* ========================================================================
+     4c. Dynamic Side-Notched Chamfered VSL Card Frame (Never Stretched)
+     ======================================================================== */
+  const vslCard = document.getElementById('vsl-card');
+  const vslCardSvg = document.getElementById('vsl-card-svg');
+
+  function renderVslCard() {
+    if (!vslCard || !vslCardSvg) return;
+    const rect = vslCard.getBoundingClientRect();
+    const W = Math.round(rect.width);
+    const H = Math.round(rect.height);
+    if (W < 80 || H < 80) return;
+
+    const isMobile = W < 600;
+    const r = isMobile ? 14 : 20;
+    const depth = isMobile ? 9 : 14;
+    const notchH = Math.round(H * 0.42);
+    const slope = isMobile ? 10 : 18;
+    const y1 = Math.round((H - notchH) / 2);
+    const y2 = y1 + slope;
+    const y3 = H - y1 - slope;
+    const y4 = H - y1;
+
+    const outerPath = [
+      `M ${r} 0`,
+      `L ${W - r} 0`,
+      `Q ${W} 0 ${W} ${r}`,
+      `L ${W} ${y1}`,
+      `L ${W - depth} ${y2}`,
+      `L ${W - depth} ${y3}`,
+      `L ${W} ${y4}`,
+      `L ${W} ${H - r}`,
+      `Q ${W} ${H} ${W - r} ${H}`,
+      `L ${r} ${H}`,
+      `Q 0 ${H} 0 ${H - r}`,
+      `L 0 ${y4}`,
+      `L ${depth} ${y3}`,
+      `L ${depth} ${y2}`,
+      `L 0 ${y1}`,
+      `L 0 ${r}`,
+      `Q 0 0 ${r} 0`,
+      'Z',
+    ].join(' ');
+
+    const inset = isMobile ? 5 : 7;
+    const ir = Math.max(8, r - 4);
+    const innerPath = [
+      `M ${ir + inset} ${inset}`,
+      `L ${W - ir - inset} ${inset}`,
+      `Q ${W - inset} ${inset} ${W - inset} ${ir + inset}`,
+      `L ${W - inset} ${y1 - 2}`,
+      `L ${W - depth - inset} ${y2 - 1}`,
+      `L ${W - depth - inset} ${y3 + 1}`,
+      `L ${W - inset} ${y4 + 2}`,
+      `L ${W - inset} ${H - ir - inset}`,
+      `Q ${W - inset} ${H - inset} ${W - ir - inset} ${H - inset}`,
+      `L ${ir + inset} ${H - inset}`,
+      `Q ${inset} ${H - inset} ${inset} ${H - ir - inset}`,
+      `L ${inset} ${y4 + 2}`,
+      `L ${depth + inset} ${y3 + 1}`,
+      `L ${depth + inset} ${y2 - 1}`,
+      `L ${inset} ${y1 - 2}`,
+      `L ${inset} ${ir + inset}`,
+      `Q ${inset} ${inset} ${ir + inset} ${inset}`,
+      'Z',
+    ].join(' ');
+
+    vslCardSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    vslCardSvg.innerHTML = `
+      <path d="${outerPath}" fill="#1D5BFF"/>
+      <path d="${innerPath}" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.5" stroke-linejoin="round"/>
+    `;
+  }
+
+  renderVslCard();
+  if ('ResizeObserver' in window && vslCard) {
+    new ResizeObserver(renderVslCard).observe(vslCard);
+  } else {
+    window.addEventListener('resize', renderVslCard);
+  }
+
+  /* ========================================================================
      5. Interactive FAQ Accordion
      ======================================================================== */
   const faqItems = Array.from(document.querySelectorAll('.faq-item'));

@@ -257,40 +257,44 @@
       </div>
 
       <div class="vsl-wrap">
-        <div
-          class="vsl-screen"
-          id="vsl-screen"
-          role="button"
-          tabindex="0"
-          aria-label="Lancer la vidéo de présentation"
-        >
-          <img
-            class="vsl-poster"
-            src="assets/vsl-thumb.jpg"
-            alt="Aperçu de l'atelier"
-          />
-          <div class="vsl-scrim"></div>
+        <div class="vsl-card" id="vsl-card">
+          <svg class="vsl-card-svg" id="vsl-card-svg" aria-hidden="true"></svg>
+          <div
+            class="vsl-screen"
+            id="vsl-screen"
+            role="button"
+            tabindex="0"
+            aria-label="Lancer la vidéo de présentation"
+          >
+            <img
+              class="vsl-poster"
+              src="assets/vsl-thumb.webp"
+              alt="Aperçu de l'atelier"
+              decoding="async"
+            />
+            <div class="vsl-scrim"></div>
 
-          <button class="vsl-play-btn" id="vsl-play-btn" type="button" aria-label="Lire la vidéo">
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-              <path d="M8.8 6.8L17.6 12L8.8 17.2Z" />
-            </svg>
-          </button>
-
-          <div class="vsl-controls" id="vsl-controls">
-            <button class="vsl-ctrl-btn" id="vsl-toggle" type="button" aria-label="Lecture ou pause">
-              <svg id="vsl-icon-pause" width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
-                <rect x="3" y="2.5" width="3.5" height="11" rx="1" />
-                <rect x="9.5" y="2.5" width="3.5" height="11" rx="1" />
-              </svg>
-              <svg id="vsl-icon-play" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" style="display:none">
-                <path d="M4.5 2.8L13 8L4.5 13.2V2.8Z" />
+            <button class="vsl-play-btn" id="vsl-play-btn" type="button" aria-label="Lire la vidéo">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="M8.8 6.8L17.6 12L8.8 17.2Z" />
               </svg>
             </button>
-            <div class="vsl-progress-track" id="vsl-progress-track" role="slider" aria-label="Progression de la vidéo">
-              <div class="vsl-progress-fill" id="vsl-progress-fill"></div>
+
+            <div class="vsl-controls" id="vsl-controls">
+              <button class="vsl-ctrl-btn" id="vsl-toggle" type="button" aria-label="Lecture ou pause">
+                <svg id="vsl-icon-pause" width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                  <rect x="3" y="2.5" width="3.5" height="11" rx="1" />
+                  <rect x="9.5" y="2.5" width="3.5" height="11" rx="1" />
+                </svg>
+                <svg id="vsl-icon-play" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" style="display:none">
+                  <path d="M4.5 2.8L13 8L4.5 13.2V2.8Z" />
+                </svg>
+              </button>
+              <div class="vsl-progress-track" id="vsl-progress-track" role="slider" aria-label="Progression de la vidéo">
+                <div class="vsl-progress-fill" id="vsl-progress-fill"></div>
+              </div>
+              <span class="vsl-time" id="vsl-time">00:00 / 03:42</span>
             </div>
-            <span class="vsl-time" id="vsl-time">00:00 / 03:42</span>
           </div>
         </div>
 
@@ -331,9 +335,9 @@
           </div>
           <img
             class="takeaway-img img-laptop"
-            src="assets/cards/card-laptop.png"
+            src="assets/cards/card-laptop.webp"
             alt="Montage vidéo sur ordinateur"
-            loading="lazy"
+            decoding="async"
           />
         </article>
 
@@ -345,9 +349,9 @@
           </div>
           <img
             class="takeaway-img img-phones"
-            src="assets/cards/card-phones.png"
+            src="assets/cards/card-phones.webp"
             alt="3 styles vidéo offerts"
-            loading="lazy"
+            decoding="async"
           />
         </article>
 
@@ -359,9 +363,9 @@
           </div>
           <img
             class="takeaway-img img-clapboard"
-            src="assets/cards/card-clapboard.png"
+            src="assets/cards/card-clapboard.webp"
             alt="Prompts et replay de l'atelier"
-            loading="lazy"
+            decoding="async"
           />
         </article>
       </div>
@@ -731,6 +735,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
