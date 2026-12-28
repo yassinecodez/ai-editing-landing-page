@@ -414,10 +414,10 @@
     if (W < 80 || H < 80) return;
 
     const isMobile = W < 600;
-    const r = isMobile ? 14 : 20;
-    const depth = isMobile ? 9 : 14;
-    const notchH = Math.round(H * 0.42);
-    const slope = isMobile ? 10 : 18;
+    const r = isMobile ? 12 : 16;
+    const depth = isMobile ? 5 : 8;
+    const notchH = Math.round(H * 0.36);
+    const slope = isMobile ? 8 : 12;
     const y1 = Math.round((H - notchH) / 2);
     const y2 = y1 + slope;
     const y3 = H - y1 - slope;
@@ -444,8 +444,8 @@
       'Z',
     ].join(' ');
 
-    const inset = isMobile ? 5 : 7;
-    const ir = Math.max(8, r - 4);
+    const inset = isMobile ? 2.5 : 3.5;
+    const ir = Math.max(7, r - 3);
     const innerPath = [
       `M ${ir + inset} ${inset}`,
       `L ${W - ir - inset} ${inset}`,

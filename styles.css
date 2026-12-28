@@ -435,7 +435,7 @@ img {
 
 .vsl-card {
   position: relative;
-  padding: 20px 26px;
+  padding: 9px 16px;
   background: transparent;
 }
 
@@ -1065,24 +1065,23 @@ img {
 
 .takeaways-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .takeaway-card {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 200px;
-  padding: 28px 30px;
+  min-height: 192px;
+  padding: 24px 22px;
   border-radius: 22px;
   overflow: hidden;
   color: #ffffff;
 }
 
 .takeaway-card-wide {
-  grid-column: 1 / -1;
-  min-height: 196px;
+  min-height: 192px;
 }
 
 /* Vibrant brand-matched blue gradients (zero glow, zero dark navy) */
@@ -1101,11 +1100,11 @@ img {
 .takeaway-copy {
   position: relative;
   z-index: 2;
-  max-width: 52%;
+  max-width: 58%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 7px;
 }
 
 .step-badge {
@@ -1125,8 +1124,8 @@ img {
 .takeaway-card h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.22rem, 2.2vw, 1.55rem);
-  line-height: 1.15;
+  font-size: clamp(1.12rem, 1.65vw, 1.32rem);
+  line-height: 1.16;
   letter-spacing: -0.025em;
   color: #ffffff;
 }
@@ -1148,27 +1147,27 @@ img {
 }
 
 .img-laptop {
-  right: -12px;
-  bottom: -6px;
-  height: 92%;
-  width: auto;
-  max-width: 54%;
-}
-
-.img-phones {
-  right: 12px;
-  bottom: -14px;
-  height: 94%;
+  right: -14px;
+  bottom: -4px;
+  height: 76%;
   width: auto;
   max-width: 50%;
 }
 
-.img-clapboard {
-  right: 36px;
-  bottom: -18px;
-  height: 108%;
+.img-phones {
+  right: 2px;
+  bottom: -10px;
+  height: 80%;
   width: auto;
-  max-width: 44%;
+  max-width: 48%;
+}
+
+.img-clapboard {
+  right: 2px;
+  bottom: -10px;
+  height: 88%;
+  width: auto;
+  max-width: 46%;
 }
 
 /* ==========================================================================
@@ -1265,9 +1264,10 @@ img {
   position: absolute;
   top: 16px;
   bottom: 16px;
-  left: 15px;
-  width: 1.5px;
-  background: rgba(255, 255, 255, 0.28);
+  left: 14.5px;
+  width: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .timeline-item {
@@ -1321,15 +1321,43 @@ img {
 .timeline-duration {
   position: relative;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+  animation: cursorFloat 3.4s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.timeline-item[data-step="1"] .timeline-duration {
+  animation-delay: -0.85s;
+}
+
+.timeline-item[data-step="2"] .timeline-duration {
+  animation-delay: -1.7s;
+}
+
+.timeline-item[data-step="3"] .timeline-duration {
+  animation-delay: -2.55s;
+}
+
+@keyframes cursorFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, -3px, 0);
+  }
 }
 
 .duration-cursor {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  margin-right: -1px;
+  margin-right: -3px;
+  margin-bottom: -4px;
   position: relative;
   z-index: 2;
   display: block;
@@ -2060,7 +2088,7 @@ img {
   }
 
   .vsl-card {
-    padding: 14px 16px;
+    padding: 6px 11px;
   }
 
   .vsl-section {
@@ -2161,6 +2189,17 @@ img {
   .schedule-head-box {
     width: 100%;
     padding: 18px 20px;
+  }
+
+  .duration-cursor {
+    width: 16px;
+    height: 16px;
+    margin-bottom: -3px;
+  }
+
+  .duration-pill {
+    padding: 2px 8px;
+    font-size: 0.68rem;
   }
 
   .pricing-card {
