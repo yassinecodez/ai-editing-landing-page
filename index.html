@@ -11,13 +11,13 @@
   />
   <meta
     name="description"
-    content="Apprenez à monter des vidéos virales avec Claude et l'IA en 4 heures en direct, même en partant de zéro."
+    content="Montez votre vidéo en direct avec Claude et l'IA en 3 heures, et repartez avec 3 skills vidéo prêts à l'emploi offerts."
   />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- ====================================================================
-       1. HERO SECTION (Top Faded Grid + Countdown Header + VSL + Primary CTA)
+       1. HERO SECTION (Top Faded Grid + Header + Headline + Example Videos)
        ==================================================================== -->
   <section class="hero">
     <div class="hero-grid" aria-hidden="true"></div>
@@ -70,11 +70,192 @@
         </h1>
 
         <p class="hero-sub">
-          Apprenez à monter des <strong>vidéos virales</strong> en quelques minutes, même en partant de zéro.
+          Montez <strong>une vidéo en direct</strong> en 3 heures, et repartez avec <strong>3 skills vidéo</strong> prêts à l'emploi offerts.
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         2. 9 EXAMPLE VIDEOS — GOXSTUDIO PC DEPTH CAROUSEL (Right in Hero Flow)
+         ================================================================== -->
+    <div class="showcase-wrap" id="results">
+      <div class="ds-shell" id="results-slider">
+        <button class="slider-arrow slider-prev" id="slider-prev" type="button" aria-label="Vidéo précédente">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="video-showcase-stage" id="slider-stage" role="region" aria-roledescription="carousel" aria-label="Exemples de vidéos IA">
+          <div class="ds-slides" id="ds-slides">
+            <div class="ds-slide" data-index="0" data-pos="0">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-skill8.webp" alt="Exemple vidéo IA 1" />
+                <video class="ds-video" src="assets/examples/full-skill8.mp4" poster="assets/examples/sample-skill8.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 1">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="ds-slide" data-index="1" data-pos="1">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-restaurant.webp" alt="Exemple vidéo IA 2" />
+                <video class="ds-video" src="assets/examples/full-restaurant.mp4" poster="assets/examples/sample-restaurant.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 2">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="ds-slide" data-index="2" data-pos="2">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-style-ref.webp" alt="Exemple vidéo IA 3" />
+                <video class="ds-video" src="assets/examples/full-style-ref.mp4" poster="assets/examples/sample-style-ref.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 3">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="ds-slide" data-index="3" data-pos="3">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-education.webp" alt="Exemple vidéo IA 4" />
+                <video class="ds-video" src="assets/examples/full-education.mp4" poster="assets/examples/sample-education.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 4">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="ds-slide" data-index="4" data-pos="4">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-insta-reel.webp" alt="Exemple vidéo IA 5" />
+                <video class="ds-video" src="assets/examples/full-insta-reel.mp4" poster="assets/examples/sample-insta-reel.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 5">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="ds-slide" data-index="5" data-pos="-4">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-coach.webp" alt="Exemple vidéo IA 6" />
+                <video class="ds-video" src="assets/examples/full-coach.mp4" poster="assets/examples/sample-coach.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 6">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="ds-slide" data-index="6" data-pos="-3">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-pixel-motion.webp" alt="Exemple vidéo IA 7" />
+                <video class="ds-video" src="assets/examples/full-pixel-motion.mp4" poster="assets/examples/sample-pixel-motion.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 7">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="ds-slide" data-index="7" data-pos="-2">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-clinic.webp" alt="Exemple vidéo IA 8" />
+                <video class="ds-video" src="assets/examples/full-clinic.mp4" poster="assets/examples/sample-clinic.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 8">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="ds-slide" data-index="8" data-pos="-1">
+              <div class="ds-slide-inner">
+                <img src="assets/examples/sample-study-abroad.webp" alt="Exemple vidéo IA 9" />
+                <video class="ds-video" src="assets/examples/full-study-abroad.mp4" poster="assets/examples/sample-study-abroad.webp" playsinline preload="none"></video>
+                <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 9">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                </button>
+                <div class="slide-progress"><div class="slide-progress-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="slider-arrow slider-next" id="slider-next" type="button" aria-label="Vidéo suivante">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="slider-dots" id="slider-dots" aria-label="Navigation des vidéos">
+        <button class="slider-dot is-active" data-dot="0" type="button" aria-label="Voir la vidéo 1"></button>
+        <button class="slider-dot" data-dot="1" type="button" aria-label="Voir la vidéo 2"></button>
+        <button class="slider-dot" data-dot="2" type="button" aria-label="Voir la vidéo 3"></button>
+        <button class="slider-dot" data-dot="3" type="button" aria-label="Voir la vidéo 4"></button>
+        <button class="slider-dot" data-dot="4" type="button" aria-label="Voir la vidéo 5"></button>
+        <button class="slider-dot" data-dot="5" type="button" aria-label="Voir la vidéo 6"></button>
+        <button class="slider-dot" data-dot="6" type="button" aria-label="Voir la vidéo 7"></button>
+        <button class="slider-dot" data-dot="7" type="button" aria-label="Voir la vidéo 8"></button>
+        <button class="slider-dot" data-dot="8" type="button" aria-label="Voir la vidéo 9"></button>
+      </div>
+
+      <div class="cta-block hero-cta-block">
+        <button class="cta-btn" id="hero-cta" type="button">
+          <span>Rejoindre l'atelier</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+
+        <div class="proof-row" aria-label="Note 4,9 sur 5 basée sur plus de 1 500 apprenants">
+          <div class="proof-avatars" aria-hidden="true">
+            <span class="proof-avatar">SA</span>
+            <span class="proof-avatar proof-avatar-mid">YM</span>
+            <span class="proof-avatar proof-avatar-end">KL</span>
+          </div>
+          <div class="proof-info">
+            <div class="proof-stars" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
+            </div>
+            <p class="proof-text"><strong>4,9/5</strong> · 1 500+ apprenants</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       3. VSL VIDEO SECTION (Placed Directly Below Example Videos)
+       ==================================================================== -->
+  <section class="vsl-section" id="vsl">
+    <div class="grid-patch grid-side-left" aria-hidden="true"></div>
+    <div class="grid-patch grid-side-right" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          Comment fonctionne <span class="hl-blue">l'atelier</span>
+        </h2>
+        <p class="section-sub">
+          Découvrez en 3 minutes comment nous montons <strong>une vidéo complète</strong> avec Claude.
         </p>
       </div>
 
-      <!-- Clean VSL Player (Zero Tags, Classic Minimal Play Button) -->
       <div class="vsl-wrap">
         <div
           class="vsl-screen"
@@ -113,261 +294,110 @@
           </div>
         </div>
 
-        <!-- Primary CTA Button Directly Below VSL -->
         <div class="cta-block">
-          <button class="cta-btn" id="hero-cta" type="button">
-            <span>Rejoindre l'atelier</span>
+          <button class="cta-btn" id="results-cta" type="button">
+            <span>Réserver ma place</span>
             <span class="cta-arrow" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
                 <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
           </button>
-          <p class="cta-meta">4 heures en direct · Replay et prompts inclus</p>
+          <p class="cta-meta">3 heures en direct · 3 skills vidéo bonus offerts</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ====================================================================
-       2. 4 RESULT VIDEOS SLIDER + SIDE-TO-SIDE FADED GRIDS + SOCIAL PROOF
-       ==================================================================== -->
-  <section class="results-section" id="results">
-    <div class="grid-patch grid-scatter-top" aria-hidden="true"></div>
-    <div class="grid-patch grid-side-left" aria-hidden="true"></div>
-    <div class="grid-patch grid-side-right" aria-hidden="true"></div>
-
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">
-          Les vidéos que vous allez <span class="hl-blue">savoir faire</span>
-        </h2>
-        <p class="section-sub">
-          <strong>9 vrais exemples</strong> créés avec l'IA, à reproduire pendant le workshop.
-        </p>
-      </div>
-
-      <div class="slider-shell" id="results-slider">
-        <button class="slider-arrow slider-prev" id="slider-prev" type="button" aria-label="Vidéo précédente">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-            <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-
-        <div class="slider-stage" id="slider-stage" aria-live="polite">
-          <div class="video-slide" data-index="0" data-pos="active">
-            <video class="slide-video" src="assets/examples/full-skill8.mp4" poster="assets/examples/sample-skill8.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 1">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-
-          <div class="video-slide" data-index="1" data-pos="next">
-            <video class="slide-video" src="assets/examples/full-restaurant.mp4" poster="assets/examples/sample-restaurant.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 2">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-
-          <div class="video-slide" data-index="2" data-pos="hidden">
-            <video class="slide-video" src="assets/examples/full-style-ref.mp4" poster="assets/examples/sample-style-ref.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 3">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-
-          <div class="video-slide" data-index="3" data-pos="hidden">
-            <video class="slide-video" src="assets/examples/full-education.mp4" poster="assets/examples/sample-education.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 4">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-
-          <div class="video-slide" data-index="4" data-pos="hidden">
-            <video class="slide-video" src="assets/examples/full-insta-reel.mp4" poster="assets/examples/sample-insta-reel.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 5">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-
-          <div class="video-slide" data-index="5" data-pos="hidden">
-            <video class="slide-video" src="assets/examples/full-coach.mp4" poster="assets/examples/sample-coach.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 6">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-
-          <div class="video-slide" data-index="6" data-pos="hidden">
-            <video class="slide-video" src="assets/examples/full-pixel-motion.mp4" poster="assets/examples/sample-pixel-motion.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 7">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-
-          <div class="video-slide" data-index="7" data-pos="hidden">
-            <video class="slide-video" src="assets/examples/full-clinic.mp4" poster="assets/examples/sample-clinic.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 8">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-
-          <div class="video-slide" data-index="8" data-pos="prev">
-            <video class="slide-video" src="assets/examples/full-study-abroad.mp4" poster="assets/examples/sample-study-abroad.webp" playsinline preload="none"></video>
-            <button class="slide-play-btn" type="button" aria-label="Lire la vidéo 9">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
-            </button>
-            <div class="slide-progress"><div class="slide-progress-fill"></div></div>
-          </div>
-        </div>
-
-        <button class="slider-arrow slider-next" id="slider-next" type="button" aria-label="Vidéo suivante">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-            <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="slider-dots" id="slider-dots" aria-label="Navigation des vidéos">
-        <button class="slider-dot is-active" data-dot="0" type="button" aria-label="Voir la vidéo 1"></button>
-        <button class="slider-dot" data-dot="1" type="button" aria-label="Voir la vidéo 2"></button>
-        <button class="slider-dot" data-dot="2" type="button" aria-label="Voir la vidéo 3"></button>
-        <button class="slider-dot" data-dot="3" type="button" aria-label="Voir la vidéo 4"></button>
-        <button class="slider-dot" data-dot="4" type="button" aria-label="Voir la vidéo 5"></button>
-        <button class="slider-dot" data-dot="5" type="button" aria-label="Voir la vidéo 6"></button>
-        <button class="slider-dot" data-dot="6" type="button" aria-label="Voir la vidéo 7"></button>
-        <button class="slider-dot" data-dot="7" type="button" aria-label="Voir la vidéo 8"></button>
-        <button class="slider-dot" data-dot="8" type="button" aria-label="Voir la vidéo 9"></button>
-      </div>
-
-      <!-- Second Big CTA Button + Rating Social Proof -->
-      <div class="cta-block results-cta">
-        <button class="cta-btn" id="results-cta" type="button">
-          <span>Réserver ma place</span>
-          <span class="cta-arrow" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-        </button>
-
-        <div class="proof-row" aria-label="Note 4,9 sur 5 basée sur plus de 1 500 apprenants">
-          <div class="proof-avatars" aria-hidden="true">
-            <span class="proof-avatar">SA</span>
-            <span class="proof-avatar proof-avatar-mid">YM</span>
-            <span class="proof-avatar proof-avatar-end">KL</span>
-          </div>
-          <div class="proof-info">
-            <div class="proof-stars" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
-              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
-              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
-              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
-              <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8L10 1.8Z"/></svg>
-            </div>
-            <p class="proof-text"><strong>4,9/5</strong> · 1 500+ apprenants</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       3. CE QUE VOUS EMPORTEZ (3 Outcome Cards)
+       4. CE QUE VOUS EMPORTEZ (1 Live Video + 3 Free Bonus Style Skills)
        ==================================================================== -->
   <section class="takeaways-section" id="takeaways">
     <div class="container">
       <div class="section-heading-left">
-        <p class="eyebrow">Ce que vous emportez</p>
+        <p class="eyebrow">Ce Que Vous Emportez</p>
         <h2 class="section-title">
-          Dimanche soir, vos vidéos sont <span class="hl-blue">prêtes.</span>
+          Dimanche soir, votre vidéo est <span class="hl-blue">prête.</span>
         </h2>
       </div>
 
       <div class="takeaways-grid">
         <article class="takeaway-card">
           <span class="step-badge">1</span>
-          <p><strong>3 vidéos courtes</strong> montées pour votre business, prêtes à publier.</p>
+          <p><strong>1 vidéo montée en direct</strong> pour votre business, prête à publier dès la fin de la session.</p>
         </article>
         <article class="takeaway-card">
           <span class="step-badge">2</span>
-          <p>Une <strong>méthode simple</strong> à refaire chaque semaine, sans attendre personne.</p>
+          <p><strong>3 skills vidéo offerts</strong> en bonus gratuit : 3 styles prêts à l'emploi à réutiliser chaque semaine.</p>
         </article>
         <article class="takeaway-card">
           <span class="step-badge">3</span>
-          <p>Nos <strong>prompts, templates</strong> et le replay complet du workshop.</p>
+          <p>Nos <strong>prompts Claude, la méthode</strong> et le replay complet de l'atelier.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ====================================================================
-       4. LE DÉROULÉ (4-Hour Live Schedule Timeline)
+       5. LE DÉROULÉ (Fully Blue Section · 3 Hours · Scroll-Reveal Steps)
        ==================================================================== -->
   <section class="schedule-section" id="schedule">
-    <div class="grid-patch grid-side-soft-right" aria-hidden="true"></div>
+    <div class="schedule-grid-bg" aria-hidden="true"></div>
 
     <div class="container">
       <div class="two-col">
         <div class="col-copy">
-          <p class="eyebrow">Le déroulé</p>
-          <h2 class="section-title">
-            Vous montez,<br />on vous <span class="hl-blue">guide.</span>
+          <p class="eyebrow eyebrow-light">Le Déroulé</p>
+          <h2 class="section-title section-title-light">
+            Vous montez,<br />on vous guide.
           </h2>
-          <p class="col-lead">
-            4 heures en direct sur Google Meet, avec une pause de 15 min au milieu.
+          <p class="col-lead col-lead-light">
+            3 heures en direct sur Google Meet pour monter votre vidéo et repartir avec vos 3 skills bonus.
           </p>
         </div>
 
-        <ol class="timeline">
-          <li class="timeline-item">
+        <ol class="timeline" id="schedule-timeline">
+          <li class="timeline-item" data-step="0">
             <span class="timeline-num">1</span>
-            <div>
+            <div class="timeline-content">
               <div class="timeline-head">
                 <h3>Préparer</h3>
-                <span class="timeline-duration">1 h 15</span>
+                <span class="timeline-duration">45 min</span>
               </div>
-              <p>Outils prêts, puis hooks, script et plan de montage avec l'IA.</p>
+              <p>Outils prêts, hook, script et plan de montage avec l'IA.</p>
             </div>
           </li>
 
-          <li class="timeline-item">
+          <li class="timeline-item" data-step="1">
             <span class="timeline-num">2</span>
-            <div>
+            <div class="timeline-content">
               <div class="timeline-head">
                 <h3>Monter ensemble</h3>
-                <span class="timeline-duration">1 h</span>
+                <span class="timeline-duration">1 h 15</span>
               </div>
-              <p>Votre première vidéo, étape par étape.</p>
+              <p>Votre vidéo montée en direct, étape par étape.</p>
             </div>
           </li>
 
-          <li class="timeline-item">
+          <li class="timeline-item" data-step="2">
             <span class="timeline-num">3</span>
-            <div>
+            <div class="timeline-content">
               <div class="timeline-head">
-                <h3>Monter vous-même</h3>
-                <span class="timeline-duration">1 h</span>
+                <h3>Pause</h3>
+                <span class="timeline-duration">15 min</span>
               </div>
-              <p>Deux autres vidéos, avec notre aide en direct.</p>
+              <p>Une courte pause avant de passer aux bonus et à la finition.</p>
             </div>
           </li>
 
-          <li class="timeline-item">
+          <li class="timeline-item" data-step="3">
             <span class="timeline-num">4</span>
-            <div>
+            <div class="timeline-content">
               <div class="timeline-head">
-                <h3>Repartir autonome</h3>
-                <span class="timeline-duration">30 min</span>
+                <h3>Bonus et autonomie</h3>
+                <span class="timeline-duration">45 min</span>
               </div>
-              <p>Feedback sur vos vidéos et routine de publication.</p>
+              <p>Installation de vos 3 skills vidéo offerts, feedback et routine.</p>
             </div>
           </li>
         </ol>
@@ -376,7 +406,7 @@
   </section>
 
   <!-- ====================================================================
-       5. POUR QUI ? (Audience Checklist)
+       6. POUR QUI ? (Audience Checklist)
        ==================================================================== -->
   <section class="audience-section" id="audience">
     <div class="grid-patch grid-side-soft-left" aria-hidden="true"></div>
@@ -384,7 +414,7 @@
     <div class="container">
       <div class="two-col">
         <div class="col-copy">
-          <p class="eyebrow">Pour qui ?</p>
+          <p class="eyebrow">Pour Qui ?</p>
           <h2 class="section-title">
             Pour les entrepreneurs qui veulent publier <span class="hl-blue">sans dépendre</span> de personne.
           </h2>
@@ -421,12 +451,12 @@
   </section>
 
   <!-- ====================================================================
-       6. PRICING / OFFER CARD (490 DH + Claude Requirement Notice)
+       7. PRICING / OFFER CARD (490 DH + Claude Requirement Notice)
        ==================================================================== -->
   <section class="pricing-section" id="pricing">
     <div class="container">
       <div class="pricing-card">
-        <p class="pricing-kicker">Édition fondatrice · 10 places</p>
+        <p class="pricing-kicker">Édition Fondatrice · 10 Places</p>
         <h2 class="pricing-title">Réservez votre dimanche.</h2>
         <div class="pricing-amount">490 DH</div>
         <p class="pricing-next">Prochaines éditions : 690 DH</p>
@@ -455,14 +485,14 @@
         </button>
 
         <p class="pricing-guarantee">
-          <strong>Une vidéo terminée, ou la prochaine session offerte.</strong> Il suffit d'avoir fait la préparation et suivi les 4 heures.
+          <strong>Votre vidéo terminée, ou la prochaine session offerte.</strong> Il suffit d'avoir fait la préparation et suivi les 3 heures.
         </p>
       </div>
     </div>
   </section>
 
   <!-- ====================================================================
-       7. FAQ ACCORDION ("Vos questions")
+       8. FAQ ACCORDION ("Vos questions")
        ==================================================================== -->
   <section class="faq-section" id="faq">
     <div class="grid-patch grid-side-soft-right" aria-hidden="true"></div>
@@ -487,7 +517,7 @@
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              <p>Oui, l'atelier est pensé pour partir de zéro. On installe tout ensemble dès la première heure, puis vous montez votre première vidéo étape par étape en direct avec nous.</p>
+              <p>Oui, l'atelier est pensé pour partir de zéro. On installe tout ensemble, puis vous montez votre vidéo étape par étape en direct avec nous.</p>
             </div>
           </div>
         </div>
@@ -506,7 +536,7 @@
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              <p>Un ordinateur (Mac ou Windows), une connexion internet stable pour Google Meet, un abonnement Claude payant actif, et quelques rushs filmés simplement avec votre téléphone.</p>
+              <p>Un ordinateur (Mac ou Windows), une connexion internet stable pour Google Meet, un abonnement Claude payant actif, et votre vidéo brute filmée simplement avec votre téléphone.</p>
             </div>
           </div>
         </div>
@@ -515,7 +545,7 @@
           <button class="faq-trigger" type="button" aria-expanded="false">
             <span class="faq-q-wrap">
               <span class="faq-num">03/</span>
-              <span class="faq-q">Que dois-je préparer ?</span>
+              <span class="faq-q">Que sont les 3 skills vidéo offerts ?</span>
             </span>
             <span class="faq-plus" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -525,7 +555,7 @@
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              <p>Rassemblez 3 à 5 vidéos courtes brutes sur votre ordinateur. Dès votre inscription, vous recevez une checklist simple de 5 minutes pour tout préparer avant dimanche.</p>
+              <p>Ce sont 3 styles de montage vidéo prêts à l'emploi en bonus gratuit que vous pourrez appliquer en quelques secondes sur vos prochaines vidéos avec Claude.</p>
             </div>
           </div>
         </div>
@@ -544,7 +574,7 @@
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              <p>Vous recevez l'accès au replay complet du workshop ainsi que tous nos prompts et templates Claude pour revoir chaque étape quand vous voulez.</p>
+              <p>Vous recevez l'accès au replay complet des 3 heures ainsi que tous nos prompts et vos 3 skills vidéo offerts pour revoir chaque étape quand vous voulez.</p>
             </div>
           </div>
         </div>
@@ -572,7 +602,7 @@
   </section>
 
   <!-- ====================================================================
-       8. FOOTER WITH BOTTOM-UP FADED GRID & DISCLAIMERS
+       9. FOOTER WITH BOTTOM-UP FADED GRID & DISCLAIMERS
        ==================================================================== -->
   <footer class="site-footer">
     <div class="footer-grid" aria-hidden="true"></div>
@@ -609,7 +639,7 @@
 
       <div id="signup-form-wrap">
         <h3 class="signup-title" id="signup-title">Réserver votre place</h3>
-        <p class="signup-sub">Édition fondatrice (490 DH) · Reçois le lien du direct et la checklist de préparation.</p>
+        <p class="signup-sub">Édition fondatrice (490 DH) · 3 heures en direct + 1 vidéo montée + 3 skills offerts.</p>
 
         <form class="signup-form" id="signup-form">
           <div class="field">
@@ -640,6 +670,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
