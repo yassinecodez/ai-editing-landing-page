@@ -1322,7 +1322,7 @@ img {
   position: relative;
   display: inline-flex;
   align-items: flex-end;
-  gap: 0;
+  gap: 7px;
   white-space: nowrap;
   flex-shrink: 0;
   animation: cursorFloat 3.4s ease-in-out infinite;
@@ -1356,8 +1356,8 @@ img {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  margin-right: -3px;
-  margin-bottom: -4px;
+  margin-right: 0;
+  margin-bottom: -3px;
   position: relative;
   z-index: 2;
   display: block;
@@ -2191,10 +2191,14 @@ img {
     padding: 18px 20px;
   }
 
+  .timeline-duration {
+    gap: 5px;
+  }
+
   .duration-cursor {
     width: 16px;
     height: 16px;
-    margin-bottom: -3px;
+    margin-bottom: -2px;
   }
 
   .duration-pill {
