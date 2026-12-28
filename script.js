@@ -324,7 +324,7 @@
     const rows = isMobile ? 4 : 3;
     const cw = W / cols;
     const ch = H / rows;
-    const r = Math.min(cw, ch) * (isMobile ? 0.13 : 0.15); // Perfectly round knobs!
+    const r = Math.min(cw, ch) * (isMobile ? 0.105 : 0.15); // Perfectly round knobs!
     const rng = mulberry32(42);
 
     // Random outward plug heads / inward sockets on left & right edges
@@ -376,9 +376,9 @@
     const gradStops = isMobile
       ? `<linearGradient id="puzzleFade" x1="0%" y1="0%" x2="0%" y2="100%">
            <stop offset="0%" stop-color="white" stop-opacity="1"/>
-           <stop offset="28%" stop-color="white" stop-opacity="0.9"/>
-           <stop offset="48%" stop-color="white" stop-opacity="0.16"/>
-           <stop offset="100%" stop-color="white" stop-opacity="0.12"/>
+           <stop offset="18%" stop-color="white" stop-opacity="0.9"/>
+           <stop offset="29%" stop-color="white" stop-opacity="0.14"/>
+           <stop offset="100%" stop-color="white" stop-opacity="0.08"/>
          </linearGradient>`
       : `<linearGradient id="puzzleFade" x1="0%" y1="0%" x2="100%" y2="0%">
            <stop offset="0%" stop-color="white" stop-opacity="1"/>
