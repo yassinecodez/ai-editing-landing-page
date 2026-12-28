@@ -1087,17 +1087,20 @@ img {
   min-height: 200px;
 }
 
-/* Vibrant brand-matched blue gradients (zero glow, zero dark navy) */
+/* Smooth 70% cobalt blue -> 30% clean white gradients (zero harsh cut, zero glow) */
 .takeaway-card-1 {
-  background: linear-gradient(135deg, #1d5bff 0%, #3b82f6 100%);
+  background: linear-gradient(120deg, #1d5bff 0%, #1d5bff 42%, #4a7dff 62%, #a8c3ff 82%, #f4f8ff 100%);
+  border: 1px solid rgba(29, 91, 255, 0.14);
 }
 
 .takeaway-card-2 {
-  background: linear-gradient(135deg, #0b47e6 0%, #1d5bff 100%);
+  background: linear-gradient(125deg, #0b47e6 0%, #1d5bff 44%, #5284ff 64%, #adc7ff 83%, #f4f8ff 100%);
+  border: 1px solid rgba(29, 91, 255, 0.14);
 }
 
 .takeaway-card-3 {
-  background: linear-gradient(135deg, #1d5bff 0%, #0284c7 100%);
+  background: linear-gradient(118deg, #1d5bff 0%, #1d5bff 42%, #4e82ff 63%, #aac5ff 82%, #f4f8ff 100%);
+  border: 1px solid rgba(29, 91, 255, 0.14);
 }
 
 .takeaway-copy {
