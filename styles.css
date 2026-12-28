@@ -1065,23 +1065,26 @@ img {
 
 .takeaways-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .takeaway-card {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 192px;
-  padding: 24px 22px;
+  min-height: 200px;
+  padding: 28px 30px;
   border-radius: 22px;
   overflow: hidden;
   color: #ffffff;
 }
 
 .takeaway-card-wide {
-  min-height: 192px;
+  grid-column: 1 / -1;
+  width: calc(50% - 10px);
+  justify-self: center;
+  min-height: 200px;
 }
 
 /* Vibrant brand-matched blue gradients (zero glow, zero dark navy) */
@@ -1100,11 +1103,11 @@ img {
 .takeaway-copy {
   position: relative;
   z-index: 2;
-  max-width: 58%;
+  max-width: 52%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
 }
 
 .step-badge {
@@ -1124,8 +1127,8 @@ img {
 .takeaway-card h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.12rem, 1.65vw, 1.32rem);
-  line-height: 1.16;
+  font-size: clamp(1.22rem, 2.2vw, 1.55rem);
+  line-height: 1.15;
   letter-spacing: -0.025em;
   color: #ffffff;
 }
@@ -1147,27 +1150,27 @@ img {
 }
 
 .img-laptop {
-  right: -14px;
-  bottom: -4px;
-  height: 76%;
+  right: -12px;
+  bottom: -6px;
+  height: 92%;
+  width: auto;
+  max-width: 54%;
+}
+
+.img-phones {
+  right: 12px;
+  bottom: -14px;
+  height: 94%;
   width: auto;
   max-width: 50%;
 }
 
-.img-phones {
-  right: 2px;
-  bottom: -10px;
-  height: 80%;
-  width: auto;
-  max-width: 48%;
-}
-
 .img-clapboard {
-  right: 2px;
-  bottom: -10px;
-  height: 88%;
+  right: 36px;
+  bottom: -18px;
+  height: 108%;
   width: auto;
-  max-width: 46%;
+  max-width: 44%;
 }
 
 /* ==========================================================================
@@ -2136,6 +2139,11 @@ img {
     align-items: center;
     min-height: 126px;
     padding: 20px 18px;
+  }
+
+  .takeaway-card-wide {
+    width: 100%;
+    min-height: 126px;
   }
 
   .takeaway-copy,
