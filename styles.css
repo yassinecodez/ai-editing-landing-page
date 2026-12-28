@@ -485,9 +485,9 @@ img {
 }
 
 .vsl-play-btn svg {
-  width: 22px;
-  height: 22px;
-  margin-left: 3px;
+  width: 24px;
+  height: 24px;
+  display: block;
 }
 
 .vsl-screen:hover .vsl-play-btn {
@@ -864,9 +864,9 @@ img {
 }
 
 .slide-play-btn svg {
-  width: 19px;
-  height: 19px;
-  margin-left: 2px;
+  width: 21px;
+  height: 21px;
+  display: block;
 }
 
 .ds-slide[data-pos="0"] .slide-play-btn {
@@ -1059,20 +1059,57 @@ img {
 }
 
 /* ==========================================================================
-   Section 5: Le Déroulé (Fully Solid Blue + Scroll-Reveal Steps + 3 Hours)
+   Section 5: Le Déroulé (Centered Blue Puzzle Card · White Headline Box)
    ========================================================================== */
 
 .schedule-section {
   position: relative;
-  overflow: hidden;
-  padding: 96px 0;
+  padding: 56px clamp(42px, 5vw, 76px);
+  background: var(--bg);
+}
+
+.schedule-card {
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+  border-radius: 26px;
   background: var(--blue);
   color: #ffffff;
+}
+
+/* Two interlocking puzzle tabs on the LEFT side */
+.schedule-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -34px;
+  width: 36px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 400' preserveAspectRatio='none'%3E%3Cpath d='M36 0 H36 V78 C24 78 21 66 11 68 C2 70 2 92 2 104 C2 116 2 138 11 140 C21 142 24 130 36 130 V270 C24 270 21 258 11 260 C2 262 2 284 2 296 C2 308 2 330 11 332 C21 334 24 322 36 322 V400 Z' fill='%231D5BFF'/%3E%3C/svg%3E");
+}
+
+/* Two interlocking puzzle tabs on the RIGHT side */
+.schedule-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -34px;
+  width: 36px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H0 V78 C12 78 15 66 25 68 C34 70 34 92 34 104 C34 116 34 138 25 140 C15 142 12 130 0 130 V270 C12 270 15 258 25 260 C34 262 34 284 34 296 C34 308 34 330 25 332 C15 334 12 322 0 322 V400 Z' fill='%231D5BFF'/%3E%3C/svg%3E");
 }
 
 .schedule-grid-bg {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
   background-image:
@@ -1093,16 +1130,38 @@ img {
   );
 }
 
+.schedule-inner {
+  position: relative;
+  z-index: 1;
+  padding: clamp(44px, 6vw, 72px) clamp(28px, 5vw, 64px);
+}
+
 .two-col {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 56px;
+  gap: 52px;
   align-items: center;
+}
+
+.schedule-head-box {
+  display: inline-block;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px 26px;
+}
+
+.schedule-head-box .eyebrow {
+  color: var(--blue);
+  margin-bottom: 6px;
 }
 
 .col-copy .section-title {
   text-align: left;
-  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.45rem);
+}
+
+.section-title-blue {
+  color: var(--blue);
 }
 
 .section-title-light {
@@ -1110,7 +1169,7 @@ img {
 }
 
 .col-lead {
-  margin-top: 14px;
+  margin-top: 18px;
   font-size: 0.98rem;
   font-weight: 300;
   line-height: 1.6;
@@ -1119,7 +1178,7 @@ img {
 }
 
 .col-lead-light {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .timeline {
@@ -1814,6 +1873,25 @@ img {
 
   .slider-next {
     right: 10px;
+  }
+
+  .schedule-section {
+    padding: 40px 26px;
+  }
+
+  .schedule-card::before {
+    left: -18px;
+    width: 20px;
+  }
+
+  .schedule-card::after {
+    right: -18px;
+    width: 20px;
+  }
+
+  .schedule-head-box {
+    width: 100%;
+    padding: 18px 20px;
   }
 
   .pricing-card {
