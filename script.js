@@ -110,7 +110,7 @@
   });
 
   /* ========================================================================
-     3. Stacked 4-Video Slider (1 Front + 2 Behind + Arrows)
+     3. Stacked 9-Video Slider (1 Front + 2 Behind + Arrows, Real HTML5 Video)
      ======================================================================== */
   const slides = Array.from(document.querySelectorAll('.video-slide'));
   const dots = Array.from(document.querySelectorAll('.slider-dot'));
@@ -119,17 +119,18 @@
   const sliderStage = document.getElementById('slider-stage');
 
   const TOTAL = slides.length;
-  let activeIndex = 1;
-  let playingSlide = false;
-  let slideProgress = 0;
-  let slideTimer = null;
+  let activeIndex = 0; // Start on Video 1 (skill8) in exact GoxStudio order
 
   function stopSlidePlayback() {
-    playingSlide = false;
-    slideProgress = 0;
-    clearInterval(slideTimer);
     slides.forEach((slide) => {
       slide.classList.remove('is-playing');
+      const video = slide.querySelector('video');
+      if (video && !video.paused) {
+        video.pause();
+      }
+      if (video) {
+        video.currentTime = 0;
+      }
       const fill = slide.querySelector('.slide-progress-fill');
       if (fill) fill.style.width = '0%';
       const btn = slide.querySelector('.slide-play-btn');
@@ -137,28 +138,48 @@
     });
   }
 
+  slides.forEach((slide) => {
+    const video = slide.querySelector('video');
+    const fill = slide.querySelector('.slide-progress-fill');
+    const btn = slide.querySelector('.slide-play-btn');
+    if (!video) return;
+
+    video.addEventListener('timeupdate', () => {
+      if (video.duration && fill) {
+        fill.style.width = `${(video.currentTime / video.duration) * 100}%`;
+      }
+    });
+
+    video.addEventListener('ended', () => {
+      slide.classList.remove('is-playing');
+      video.currentTime = 0;
+      if (fill) fill.style.width = '0%';
+      if (btn) btn.innerHTML = PLAY_SVG;
+    });
+  });
+
   function toggleActiveSlidePlay() {
     const activeSlide = slides[activeIndex];
-    if (!activeSlide) return;
+    const video = activeSlide?.querySelector('video');
+    if (!activeSlide || !video) return;
 
-    if (playingSlide) {
-      stopSlidePlayback();
+    if (!video.paused) {
+      video.pause();
+      activeSlide.classList.remove('is-playing');
+      const btn = activeSlide.querySelector('.slide-play-btn');
+      if (btn) btn.innerHTML = PLAY_SVG;
       return;
     }
 
     if (vslPlaying) setVslPlaying(false);
     stopSlidePlayback();
-    playingSlide = true;
     activeSlide.classList.add('is-playing');
     const btn = activeSlide.querySelector('.slide-play-btn');
     if (btn) btn.innerHTML = PAUSE_SVG;
-
-    const fill = activeSlide.querySelector('.slide-progress-fill');
-    slideTimer = setInterval(() => {
-      slideProgress += 1.25;
-      if (slideProgress >= 100) slideProgress = 0;
-      if (fill) fill.style.width = `${slideProgress}%`;
-    }, 100);
+    video.play().catch(() => {
+      activeSlide.classList.remove('is-playing');
+      if (btn) btn.innerHTML = PLAY_SVG;
+    });
   }
 
   function updateSlider(nextIdx) {
