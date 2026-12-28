@@ -344,6 +344,10 @@ img {
   color: var(--ink);
 }
 
+.hero-line-2 {
+  display: inline;
+}
+
 .hl-word,
 .hl-blue {
   position: relative;
@@ -1989,6 +1993,12 @@ img {
 
   .cta-block {
     margin-top: 18px;
+  }
+
+  .hero-line-2 {
+    display: block;
+    margin-top: 0.14em;
+    white-space: nowrap;
   }
 
   .cta-btn {
